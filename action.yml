@@ -1,0 +1,38 @@
+name: Veribind publication review
+description: Check a v2 panel and its Markdown sentences on a Linux runner
+inputs:
+  panel:
+    description: Panel path relative to the workspace
+    required: true
+  checklist:
+    description: Optional workspace-relative review JSON. Require all flagged claims to be reviewed.
+    default: ''
+  fail-on:
+    description: Policy (none, review or flip)
+    default: review
+outputs:
+  report:
+    description: Absolute path to the verified JSON report
+    value: ${{ steps.check.outputs.report }}
+  unresolved:
+    description: Open or escalated items. Empty when no checklist was supplied.
+    value: ${{ steps.check.outputs.unresolved }}
+  review-count:
+    description: Count of claims flagged for editorial attention
+    value: ${{ steps.check.outputs.review-count }}
+runs:
+  using: composite
+  steps:
+    - name: Build pinned verifier
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        rustup toolchain install 1.88.0 --profile minimal
+        cargo +1.88.0 build --locked -p veribind-cli --target-dir "$RUNNER_TEMP/vb-build"
+    - id: check
+      shell: bash
+      env:
+        PANEL: ${{ inputs.panel }}
+        CHECKLIST: ${{ inputs.checklist }}
+        POLICY: ${{ inputs.fail-on }}
+      run: python3 -E "$GITHUB_ACTION_PATH/scripts/gate.py" "$RUNNER_TEMP/vb-build/debug/veribind"

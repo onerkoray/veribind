@@ -1,0 +1,24 @@
+period,source,date,series,unit,value,edition,locator
+2025-Q1,bea,2025-04-30,sales,percent,3.0,Advance estimate,https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate
+2025-Q1,bea,2025-04-30,gdp,percent,-0.3,Advance estimate,https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate
+2025-Q1,bea,2025-04-30,pce,percent,3.6,Advance estimate,https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate
+2025-Q1,bea,2025-05-29,sales,percent,2.5,Second estimate,https://www.bea.gov/news/2025/gross-domestic-product-second-estimate-corporate-profits-preliminary-estimate-1st-quarter
+2025-Q1,bea,2025-05-29,gdp,percent,-0.2,Second estimate,https://www.bea.gov/news/2025/gross-domestic-product-second-estimate-corporate-profits-preliminary-estimate-1st-quarter
+2025-Q1,bea,2025-05-29,gdi,percent,-0.2,Second estimate,https://www.bea.gov/news/2025/gross-domestic-product-second-estimate-corporate-profits-preliminary-estimate-1st-quarter
+2025-Q1,bea,2025-05-29,pce,percent,3.6,Second estimate,https://www.bea.gov/news/2025/gross-domestic-product-second-estimate-corporate-profits-preliminary-estimate-1st-quarter
+2025-Q1,bea,2025-06-26,sales,percent,1.9,Third estimate,https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits
+2025-Q1,bea,2025-06-26,gdp,percent,-0.5,Third estimate,https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits
+2025-Q1,bea,2025-06-26,gdi,percent,0.2,Third estimate,https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits
+2025-Q1,bea,2025-06-26,pce,percent,3.7,Third estimate,https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits
+2025-Q1,bea,2025-09-25,sales,percent,1.9,Annual update,https://www.bea.gov/news/2025/gross-domestic-product-2nd-quarter-2025-third-estimate-gdp-industry-corporate-profits
+2025-Q1,bea,2025-09-25,gdp,percent,-0.6,Annual update,https://www.bea.gov/news/2025/gross-domestic-product-2nd-quarter-2025-third-estimate-gdp-industry-corporate-profits
+2025-Q1,bea,2025-09-25,gdi,percent,1.0,Annual update,https://www.bea.gov/news/2025/gross-domestic-product-2nd-quarter-2025-third-estimate-gdp-industry-corporate-profits
+2025-Q1,bea,2025-09-25,pce,percent,3.4,Annual update,https://www.bea.gov/news/2025/gross-domestic-product-2nd-quarter-2025-third-estimate-gdp-industry-corporate-profits
+2025-Q1,bls,2025-05-08,productivity,percent,-0.8,Preliminary,https://www.bls.gov/news.release/archives/prod2_05082025.htm
+2025-Q1,bls,2025-05-08,ulc,percent,5.7,Preliminary,https://www.bls.gov/news.release/archives/prod2_05082025.htm
+2025-Q1,bls,2025-06-05,productivity,percent,-1.5,Revised,https://www.bls.gov/news.release/archives/prod2_06052025.htm
+2025-Q1,bls,2025-06-05,ulc,percent,6.6,Revised,https://www.bls.gov/news.release/archives/prod2_06052025.htm
+2025-Q1,bls,2025-08-07,productivity,percent,-1.8,Q2 preliminary · Q1 revisions,https://www.bls.gov/news.release/archives/prod2_08072025.htm
+2025-Q1,bls,2025-08-07,ulc,percent,6.9,Q2 preliminary · Q1 revisions,https://www.bls.gov/news.release/archives/prod2_08072025.htm
+2025-Q1,bls,2025-09-04,productivity,percent,-1.8,Q2 revised · Q1 confirmed,https://www.bls.gov/news.release/archives/prod2_09042025.htm
+2025-Q1,bls,2025-09-04,ulc,percent,6.9,Q2 revised · Q1 confirmed,https://www.bls.gov/news.release/archives/prod2_09042025.htm

@@ -1,0 +1,15 @@
+{
+  "version": "revision-25.1",
+  "files": {
+    "benchmarks/international/ca.json": "69854f93369bb5e5af196d4c2ff33fb5211dc20d3d2093ddeb43a251c520e679",
+    "benchmarks/international/ca.md": "a92298d68763b6f3189837a70d33401a817dfb514c51585ea8b77e43d07c128a",
+    "benchmarks/international/eu.json": "65d32ae193142342055407896a28ca2831c0ca9dfcd5fdcf3db7aff68b13d3a7",
+    "benchmarks/international/eu.md": "749567de2948ee240d32ed76739b1ed13dcbdabebb989c9f9c88e5beee025714",
+    "benchmarks/international/expected.csv": "f6a8fcb792be5ce3f3a927ffcd84f16fca444ee3ecae3d8edb3c00bb695bee8f",
+    "benchmarks/international/uk.json": "50bd855c4dc93ff765f963db9c50a86bfcc770bde40d30481eae35cea323f5ba",
+    "benchmarks/international/uk.md": "872d4c23268d63628a8860592600c20b3df16da97e8937ccc26002157df341cd",
+    "examples/us-brief/brief.md": "b8ed134df83735fd98dd1277bc300e0583a2b79be112b004ed82ca32ad4aba2d",
+    "examples/us-brief/labor.md": "dde2578504f6d782028d828eb8071a7977a51563a98aa55739e2925d50d7e5f1",
+    "examples/us-brief/panel.json": "b96163d021f6bedacb58bb8ecb1cd2de7afff72a6b2857a63bb759385b72fbc3"
+  }
+}

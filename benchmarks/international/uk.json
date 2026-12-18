@@ -1,0 +1,125 @@
+{
+  "version": 2,
+  "context": "United Kingdom · national accounts",
+  "period": "2025-Q1",
+  "published": "2025-05-15",
+  "as_of": "2025-06-30",
+  "sources": [
+    {
+      "id": "ons",
+      "label": "Office for National Statistics",
+      "releases": [
+        {
+          "date": "2025-05-15",
+          "label": "First quarterly estimate",
+          "source": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpfirstquarterlyestimateuk/januarytomarch2025",
+          "observations": [
+            {
+              "id": "gdp",
+              "value": "0.7"
+            },
+            {
+              "id": "head",
+              "value": "0.5"
+            },
+            {
+              "id": "prod",
+              "value": "1.1"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-30",
+          "label": "Quarterly national accounts",
+          "source": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/quarterlynationalaccounts/januarytomarch2025",
+          "observations": [
+            {
+              "id": "gdp",
+              "value": "0.7"
+            },
+            {
+              "id": "head",
+              "value": "0.6"
+            },
+            {
+              "id": "prod",
+              "value": "1.3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "gdp",
+      "label": "UK real GDP growth",
+      "source": "ons",
+      "unit": "percent"
+    },
+    {
+      "id": "head",
+      "label": "Real GDP per head growth",
+      "source": "ons",
+      "unit": "percent"
+    },
+    {
+      "id": "prod",
+      "label": "Production growth",
+      "source": "ons",
+      "unit": "percent"
+    }
+  ],
+  "claims": [
+    {
+      "id": "aggregate",
+      "document": "uk.md",
+      "line": 5,
+      "subject": "UK GDP growth",
+      "formula": "gdp",
+      "op": "ge",
+      "threshold": "0.7",
+      "unit": "percent"
+    },
+    {
+      "id": "head",
+      "document": "uk.md",
+      "line": 6,
+      "subject": "GDP per head growth",
+      "formula": "head",
+      "op": "le",
+      "threshold": "0.5",
+      "unit": "percent"
+    },
+    {
+      "id": "gap",
+      "document": "uk.md",
+      "line": 7,
+      "subject": "Aggregate minus per-head growth",
+      "formula": "gdp - head",
+      "op": "ge",
+      "threshold": "0.2",
+      "unit": "pp"
+    },
+    {
+      "id": "production",
+      "document": "uk.md",
+      "line": 8,
+      "subject": "Production growth",
+      "formula": "prod",
+      "op": "gt",
+      "threshold": "1",
+      "unit": "percent"
+    },
+    {
+      "id": "margin",
+      "document": "uk.md",
+      "line": 9,
+      "subject": "Production minus GDP growth",
+      "formula": "bps(prod - gdp)",
+      "op": "ge",
+      "threshold": "50",
+      "unit": "bps"
+    }
+  ]
+}

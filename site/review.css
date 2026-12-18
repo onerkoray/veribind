@@ -1,0 +1,236 @@
+#bulletin {
+  overflow-wrap: anywhere;
+}
+.trail {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#reviewError,
+#importBox,
+.meter {
+  margin-bottom: 18px;
+}
+#importBox,
+#reviewDetail,
+.meter {
+  padding: 20px;
+}
+#importBox p,
+#stableNote {
+  margin: 12px 0;
+  color: var(--muted);
+}
+.meter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 30px;
+  align-items: center;
+}
+.meter > div:first-child {
+  flex: 1 1 230px;
+  min-width: 0;
+}
+.meter strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+#progressBar {
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin-top: 9px;
+  appearance: none;
+  background: var(--border);
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#progressBar::-webkit-progress-bar {
+  background: var(--border);
+}
+#progressBar::-webkit-progress-value {
+  background: var(--blue);
+}
+#progressBar::-moz-progress-bar {
+  background: var(--blue);
+}
+#documentList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+#documentList span,
+.reviewTag {
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--kd-raise);
+  font-weight: 500;
+}
+#documentList span,
+.reviewTag[data-state='reviewed'],
+.reviewTag[data-state='supported'] {
+  color: color-mix(in srgb, var(--kd-ok) 58%, var(--kd-text));
+  background: var(--kd-ok-bg);
+}
+.reviewTag[data-state='contradicted'],
+.reviewTag[data-state='escalated'] {
+  color: color-mix(in srgb, var(--kd-bad) 58%, var(--kd-text));
+  background: var(--kd-bad-bg);
+}
+.reviewTag[data-state='open'] {
+  color: color-mix(in srgb, var(--kd-amber) 58%, var(--kd-text));
+  background: var(--kd-amber-bg, var(--kd-raise));
+}
+.reviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 18px;
+  align-items: start;
+}
+#reviewQueue {
+  overflow: hidden;
+}
+#reviewQueue > .row {
+  padding: 14px 18px;
+}
+#reviewList {
+  max-height: 585px;
+  overflow: auto;
+}
+#reviewList button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 13px 18px;
+  background: transparent;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+#reviewList button[aria-current='true'],
+#reviewList button:hover {
+  background: var(--kd-sel);
+}
+#reviewList button[aria-current='true'] {
+  box-shadow: inset 3px 0 var(--blue);
+}
+#reviewList button:focus-visible {
+  outline-offset: -3px;
+}
+#reviewList strong {
+  font-size: 14px;
+  font-weight: 550;
+  display: block;
+  margin: 5px 0;
+}
+#reviewList p {
+  padding: 18px;
+}
+#bulletin small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+#quote {
+  margin: 12px 0 7px;
+  font-size: 21px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+#history {
+  margin-block: 18px;
+  max-height: 320px;
+  overflow: auto;
+}
+#history > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(100px, auto);
+  gap: 6px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding: 8px 0;
+  font-size: 13px;
+}
+#history b {
+  font: 500 13px var(--kd-mono);
+  text-align: right;
+  margin-right: 12px;
+}
+#history .reviewTag {
+  text-align: center;
+}
+#reviewForm {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+#editorNote {
+  resize: vertical;
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: var(--kd-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 10px 0;
+}
+@media (max-width: 850px) {
+  .reviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #reviewList {
+    max-height: 260px;
+  }
+}
+@media (max-width: 520px) {
+  #reviewTitle {
+    font-size: 24px;
+  }
+  #bulletin .hero button,
+  .hero button {
+    padding-inline: 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  #reviewDetail,
+  .meter,
+  #importBox {
+    padding: 14px;
+  }
+  #quote {
+    font-size: 18px;
+  }
+  #history > div {
+    font-size: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+  #history b {
+    margin: 0;
+  }
+  #history .reviewTag {
+    grid-column: 1/-1;
+    justify-self: start;
+  }
+}
+.tr-source {
+  padding: 16px 20px;
+  margin: 0 0 16px;
+  border-left: 3px solid var(--blue);
+}
+.tr-source p {
+  margin: 5px 0 9px;
+  color: var(--muted);
+}
+.tr-source a {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tr-source .row {
+  gap: 8px 20px;
+}

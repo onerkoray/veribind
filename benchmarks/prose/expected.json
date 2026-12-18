@@ -1,0 +1,41 @@
+{
+  "suite": "prose-72.1",
+  "languages": {
+    "tr": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "controls": 12,
+      "rejected": 12,
+      "hints": 24,
+      "hits": 24,
+      "precision": 1,
+      "recall": 1,
+      "exact_with_operator": 1
+    },
+    "en": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "controls": 12,
+      "rejected": 12,
+      "hints": 24,
+      "hits": 24,
+      "precision": 1,
+      "recall": 1,
+      "exact_with_operator": 1
+    }
+  },
+  "errors": [],
+  "excerpts": {
+    "passages": 8,
+    "expressions": 12,
+    "found": 12,
+    "extra": 0,
+    "operators": 8,
+    "correctOperators": 8,
+    "declineChecks": 1
+  },
+  "sha256": "307cc927cbe0531d710810e7567bab9518a8e23e3ebdeb6fdc31f03638cbbbdf",
+  "excerpts_sha256": "dbafd2b2bac70b115f8571ef6ddf700dc20738a4bc74ef3b58d3cbe49d55dc6d"
+}

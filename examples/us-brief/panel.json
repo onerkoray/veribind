@@ -1,0 +1,299 @@
+{
+  "version": 2,
+  "period": "2025-Q1",
+  "context": "US economic brief",
+  "published": "2025-05-29",
+  "as_of": "2025-09-25",
+  "sources": [
+    {
+      "id": "bea",
+      "label": "Bureau of Economic Analysis",
+      "releases": [
+        {
+          "date": "2025-04-30",
+          "label": "Advance estimate",
+          "source": "https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate",
+          "observations": [
+            {
+              "id": "sales",
+              "value": "3.0"
+            },
+            {
+              "id": "gdp",
+              "value": "-0.3"
+            },
+            {
+              "id": "pce",
+              "value": "3.6"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-29",
+          "label": "Second estimate",
+          "source": "https://www.bea.gov/news/2025/gross-domestic-product-second-estimate-corporate-profits-preliminary-estimate-1st-quarter",
+          "observations": [
+            {
+              "id": "sales",
+              "value": "2.5"
+            },
+            {
+              "id": "gdp",
+              "value": "-0.2"
+            },
+            {
+              "id": "gdi",
+              "value": "-0.2"
+            },
+            {
+              "id": "pce",
+              "value": "3.6"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-26",
+          "label": "Third estimate",
+          "source": "https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits",
+          "observations": [
+            {
+              "id": "sales",
+              "value": "1.9"
+            },
+            {
+              "id": "gdp",
+              "value": "-0.5"
+            },
+            {
+              "id": "gdi",
+              "value": "0.2"
+            },
+            {
+              "id": "pce",
+              "value": "3.7"
+            }
+          ]
+        },
+        {
+          "date": "2025-09-25",
+          "label": "Annual update",
+          "source": "https://www.bea.gov/news/2025/gross-domestic-product-2nd-quarter-2025-third-estimate-gdp-industry-corporate-profits",
+          "observations": [
+            {
+              "id": "sales",
+              "value": "1.9"
+            },
+            {
+              "id": "gdp",
+              "value": "-0.6"
+            },
+            {
+              "id": "gdi",
+              "value": "1.0"
+            },
+            {
+              "id": "pce",
+              "value": "3.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bls",
+      "label": "Bureau of Labor Statistics",
+      "releases": [
+        {
+          "date": "2025-05-08",
+          "label": "Preliminary",
+          "source": "https://www.bls.gov/news.release/archives/prod2_05082025.htm",
+          "observations": [
+            {
+              "id": "productivity",
+              "value": "-0.8"
+            },
+            {
+              "id": "ulc",
+              "value": "5.7"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-05",
+          "label": "Revised",
+          "source": "https://www.bls.gov/news.release/archives/prod2_06052025.htm",
+          "observations": [
+            {
+              "id": "productivity",
+              "value": "-1.5"
+            },
+            {
+              "id": "ulc",
+              "value": "6.6"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-07",
+          "label": "Q2 preliminary · Q1 revisions",
+          "source": "https://www.bls.gov/news.release/archives/prod2_08072025.htm",
+          "observations": [
+            {
+              "id": "productivity",
+              "value": "-1.8"
+            },
+            {
+              "id": "ulc",
+              "value": "6.9"
+            }
+          ]
+        },
+        {
+          "date": "2025-09-04",
+          "label": "Q2 revised · Q1 confirmed",
+          "source": "https://www.bls.gov/news.release/archives/prod2_09042025.htm",
+          "observations": [
+            {
+              "id": "productivity",
+              "value": "-1.8"
+            },
+            {
+              "id": "ulc",
+              "value": "6.9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "sales",
+      "label": "Real final sales growth for private domestic purchasers",
+      "unit": "percent",
+      "source": "bea"
+    },
+    {
+      "id": "gdp",
+      "label": "Real GDP growth",
+      "unit": "percent",
+      "source": "bea"
+    },
+    {
+      "id": "gdi",
+      "label": "Real GDI growth",
+      "unit": "percent",
+      "source": "bea"
+    },
+    {
+      "id": "pce",
+      "label": "PCE inflation",
+      "unit": "percent",
+      "source": "bea"
+    },
+    {
+      "id": "productivity",
+      "label": "Nonfarm business labor productivity growth",
+      "unit": "percent",
+      "source": "bls"
+    },
+    {
+      "id": "ulc",
+      "label": "Nonfarm business unit labor cost growth",
+      "unit": "percent",
+      "source": "bls"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cost_gap",
+      "document": "brief.md",
+      "line": 5,
+      "subject": "Unit labor cost growth minus PCE inflation",
+      "formula": "ulc - pce",
+      "op": "lt",
+      "threshold": "3",
+      "unit": "pp"
+    },
+    {
+      "id": "sales_gap",
+      "document": "brief.md",
+      "line": 6,
+      "subject": "Private final sales growth minus GDP growth",
+      "formula": "sales - gdp",
+      "op": "ge",
+      "threshold": "2.5",
+      "unit": "pp"
+    },
+    {
+      "id": "income",
+      "document": "brief.md",
+      "line": 7,
+      "subject": "Real GDI growth",
+      "formula": "gdi",
+      "op": "le",
+      "threshold": "0",
+      "unit": "percent"
+    },
+    {
+      "id": "output",
+      "document": "brief.md",
+      "line": 8,
+      "subject": "Real GDP growth",
+      "formula": "gdp",
+      "op": "lt",
+      "threshold": "0",
+      "unit": "percent"
+    },
+    {
+      "id": "prices",
+      "document": "brief.md",
+      "line": 9,
+      "subject": "PCE inflation",
+      "formula": "pce",
+      "op": "ge",
+      "threshold": "3.5",
+      "unit": "percent"
+    },
+    {
+      "id": "productivity",
+      "document": "labor.md",
+      "line": 5,
+      "subject": "Nonfarm business productivity growth",
+      "formula": "productivity",
+      "op": "gt",
+      "threshold": "-1",
+      "unit": "percent"
+    },
+    {
+      "id": "costs",
+      "document": "labor.md",
+      "line": 6,
+      "subject": "Nonfarm business unit labor cost growth",
+      "formula": "ulc",
+      "op": "ge",
+      "threshold": "5",
+      "unit": "percent"
+    },
+    {
+      "id": "distance",
+      "document": "labor.md",
+      "line": 7,
+      "subject": "Absolute spread between GDP and productivity growth",
+      "formula": "bps(abs(gdp - productivity))",
+      "op": "le",
+      "threshold": "150",
+      "unit": "bps"
+    },
+    {
+      "id": "midpoint",
+      "document": "labor.md",
+      "line": 8,
+      "subject": "Mean of sales growth and PCE inflation",
+      "formula": "mean(sales, pce)",
+      "op": "gt",
+      "threshold": "2.5",
+      "unit": "percent"
+    }
+  ]
+}

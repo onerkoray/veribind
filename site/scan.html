@@ -1,0 +1,57 @@
+<section id="scanner" hidden aria-labelledby="scanTitle">
+<div class="row between trail"><button class="quiet" id="scanBack">← Dashboard</button><span id="scanOrigin">Local only · No text sent</span></div>
+<div class="hero row between"><div><h1 id="scanTitle" tabindex="-1">Scan text</h1><p>Find numbers in a draft. Choose what each number means before checking it.</p></div>
+<div class="row"><button id="editScan">Edit input</button><button id="restoreScan">Restore</button><input type="file" id="scanFile" hidden accept=".json"><button id="exportScan" class="primary">Export record</button></div></div>
+<p id="scanError" role="alert" hidden></p>
+<section id="scanSetup" class="box" hidden>
+<div class="row between"><h2>Bulletin text</h2><div class="row"><button id="pasteDraft">Clear text</button><button id="loadDraft">Open .txt or .md</button><input type="file" id="draftFile" hidden accept=".txt,.md"></div></div>
+<textarea id="draftText" rows="6" spellcheck="false" autocomplete="off" aria-label="Bulletin text" placeholder="Paste a paragraph or load a text file"></textarea>
+<div class="row"><label>Number format<select id="scanLocale"><option value="tr">Türkçe · 1.234,5</option><option value="en">English · 1,234.5</option></select></label>
+<label>Evidence panel<select id="scanPanel"></select></label><button id="loadPanel">Open v2 JSON</button><input id="panelFile" type="file" hidden accept=".json"></div>
+<p>Choose a default format. Review alternate readings individually. Up to 128 KiB and 100 candidates. A new scan resets decisions.</p>
+<div class="row between"><div class="row"><button id="cancelScan">Cancel</button><button id="runScan" class="primary">Scan numbers →</button></div><div class="row">Examples <button id="sampleMixed">Mixed formats</button><button id="sampleTR" lang="tr">İstihdam</button><button id="sampleEN">US growth</button></div></div>
+</section>
+<div id="scanWorkspace" hidden>
+<div class="row between box" id="updateBar"><details id="scanCompareHelp"><summary>Recheck this draft after a release</summary><p>Confirm at least one reading or restore a saved record on the original panel. Choose a later panel with the same publication, definitions and complete release history. The original draft and record stay in this tab.</p></details><input id="compareFile" type="file" accept=".json" hidden><button id="comparePanel" disabled>Compare update →</button></div>
+<div class="scanLayout">
+<div>
+<section class="box" id="draftPage">
+<div class="row between"><h2>Source text</h2><span id="scanLabel" class="mono"></span></div>
+<div id="markedText"></div>
+<div class="row between"><span id="scanProgress" role="status"></span><button id="nextPending" class="quiet">Next pending →</button></div>
+</section>
+<section class="box" id="scanRegister">
+<div class="row between"><h2>Number review</h2><select id="scanFilter" aria-label="Filter numbers"><option value="all">All numbers</option><option value="caution">Needs attention</option><option value="pending">Pending</option><option value="review">Flagged</option><option value="skip">Skipped</option></select></div>
+<div class="row" id="scanSummary" aria-label="Reading checks"></div><div id="scanRows"></div>
+<div id="briefOptions" hidden><button id="briefSave" class="quiet">Download flagged lines (.txt) ↓</button><p>Includes full source lines and their revision histories.</p></div>
+</section>
+<details class="box" id="proseLab">
+<summary>Text benchmark · 72 examples</summary>
+<p>Test this scanner on a fixed development set. Each language includes 24 numeric expressions and 12 controls such as dates or ranges. Your draft is excluded.</p>
+<button id="labRun">Run locally →</button>
+<div id="labStats" role="status"></div>
+<p>Exact matches require the same span, value and unit. Operator hits also require the correct comparison. These examples guided development. Performance on other publications may differ.</p>
+</details>
+</div>
+<article class="box" id="scanInspector">
+<div class="row between"><span class="mono" id="scanLocation"></span><div class="row"><button id="prevNum" aria-label="Previous number">←</button><button id="nextNum" aria-label="Next number">→</button></div></div>
+<h2 id="scanToken" tabindex="-1"></h2>
+<p id="scanReading" role="status"></p>
+<div id="scanCaution" hidden>
+<strong id="cautionTitle"></strong><p id="cautionNote"></p>
+<label id="formatField">Read this number as<select id="numberFormat"></select></label>
+<label id="directionField">How is the decrease measured?<select id="direction"><option value="">Choose a convention</option><option value="negative">Signed change · Negatif değişim</option><option value="magnitude">Magnitude · Düşüş miktarı</option></select></label>
+</div>
+<div class="scanPanelInfo"><strong id="panelName"></strong><p id="panelDates"></p></div>
+<div id="selection">
+<div id="suggestBox" hidden><button class="quiet" id="suggestFormula"></button><p id="suggestReason"></p></div>
+<label>Formula from panel<select id="scanFormula"></select></label>
+<label>What does the sentence say?<select id="scanOp"><option value="">Choose comparison</option><option value="eq">= Exactly · Tam olarak</option><option value="gt">&gt; Above · Üzerinde</option><option value="ge">≥ At least · En az</option><option value="lt">&lt; Below · Altında</option><option value="le">≤ At most · En fazla</option></select></label>
+<p id="scanHint"></p><button class="primary" id="bindNumber">Confirm &amp; replay</button>
+</div>
+<div id="scanResult" hidden><h3 id="scanImpact"></h3><p id="scanLoss"></p><div id="scanDates"></div><button id="scanStudio" class="quiet">Inspect in Studio →</button></div>
+<div class="row" id="scanDismiss"><select id="skipReason" aria-label="Reason for skipping"><option value="">Reason to skip</option><option value="date">Date or period</option><option value="context">Context only</option><option value="unsupported">Unsupported format</option><option value="other">Other</option></select><button id="skipNumber">Skip</button><button id="resetNumber" class="quiet">Reset</button></div>
+</article></div>
+<p class="note">The scanner suggests numbers and comparisons. You confirm the subject, period, unit and formula. Exports contain confirmed results and decisions. Keep a copy of the original text and panel to restore. A scan record cannot approve a publication.</p>
+</div>
+</section>

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "base": "evds-base.json",
+  "feeds": {
+    "usd_try": {
+      "provider": "evds",
+      "unit": "scalar",
+      "code": "TP.DK.USD.A.YTL"
+    }
+  }
+}

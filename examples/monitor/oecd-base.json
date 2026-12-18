@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "period": "2023",
+  "context": "Colombia · productivity",
+  "published": "2026-12-17",
+  "as_of": "2026-12-17",
+  "sources": [
+    {
+      "id": "oecd",
+      "label": "OECD",
+      "releases": [
+        {
+          "date": "2026-12-17",
+          "label": "Observed UTC",
+          "source": "OECD.SDD.TPS,DSD_PDB@DF_PDB, COL.A.GDPHRS._T.XDC_H.V.N.. · rounded half-even to 2 places",
+          "observations": [
+            {
+              "id": "output_hour",
+              "value": "30921.49"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "output_hour",
+      "source": "oecd",
+      "label": "GDP per hour in national currency",
+      "unit": "scalar"
+    }
+  ],
+  "claims": [
+    {
+      "id": "output_hour",
+      "document": "oecd.md",
+      "line": 3,
+      "subject": "GDP per hour in national currency",
+      "formula": "output_hour",
+      "op": "eq",
+      "threshold": "30921.49",
+      "unit": "scalar"
+    }
+  ]
+}

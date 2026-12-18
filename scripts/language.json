@@ -1,0 +1,18 @@
+{
+  "en": {
+    "units":{"percent":"#%","pp":"# pp","bps":"# bps","scalar":"#","count":"#","index":"# idx"},
+    "ge":["was at least #","reached or exceeded #"],
+    "gt":["was above #","exceeded #"],
+    "le":["was at most #","did not exceed #"],
+    "lt":["was below #","fell short of #"],
+    "eq":["was exactly #","was #","equaled #"]
+  },
+  "tr": {
+    "units":{"percent":"%#","pp":"# yüzde puan","bps":"# baz puan","scalar":"#","count":"#","index":"# endeks puanı"},
+    "ge":["en az # oldu","# eşiğine ulaştı veya bu eşiği aştı"],
+    "gt":["# eşiğini aştı","# seviyesinin üzerinde gerçekleşti"],
+    "le":["en fazla # oldu","# eşiğini aşmadı"],
+    "lt":["# eşiğinin altında kaldı","# seviyesinin altında gerçekleşti"],
+    "eq":["# oldu","# olarak açıklandı"]
+  }
+}

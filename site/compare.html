@@ -1,0 +1,20 @@
+<section id="comparison" aria-labelledby="changeTitle" hidden>
+<div class="row between trail"><button class="quiet" id="changeBack">← Dashboard</button><div class="row"><span id="changeOrigin"></span><button class="quiet" id="switchExample">Türkçe örnek</button></div></div>
+<p role="alert" id="compareError" hidden></p>
+<div class="hero row between"><div><h1 id="changeTitle" tabindex="-1">Release comparison</h1><p id="changePeriod"></p></div>
+<div class="row"><button id="compareMine">Compare my draft</button><button id="saveUpdated">Save updated record</button><button class="primary" id="saveChanges"><span data-i="down"></span>Export changes</button></div></div>
+<div class="row between box changeSummary"><strong id="attentionSummary"></strong><span id="changeCoverage"></span></div>
+<div class="reviewGrid">
+<section class="box" id="changeQueue">
+<div class="row between"><h2>Published statements</h2><select id="changeFilter" aria-label="Filter changes"><option value="all">All checked</option><option value="attention">Needs attention</option><option value="lost">Lost support</option><option value="recovered">Recovered</option><option value="number">Value only</option><option value="evidence">Evidence changes</option></select></div>
+<div id="changeList"></div></section>
+<article class="box" id="changeDetail">
+<div class="row between"><span id="changeSource" class="mono"></span><button id="changeStudio" class="quiet">Inspect in Studio →</button></div>
+<h2 id="changeQuote"></h2>
+<div class="row between"><span id="changeFormula" class="mono"></span><span id="changeBadge"></span></div>
+<p id="changeStory" aria-live="polite"></p>
+<div id="changeHistory"></div>
+<details id="changeProof"><summary>Panel fingerprints · SHA-256</summary><p id="changeHashes" class="mono"></p></details>
+</article></div>
+<p class="note" id="changeFoot">Only confirmed readings are compared. The baseline row uses the last applicable evidence at the previous cutoff. Later rows follow each relevant release. Export changes for the comparison and save the updated record for the next cycle.</p>
+</section>

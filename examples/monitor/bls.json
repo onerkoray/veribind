@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "base": "bls-base.json",
+  "feeds": {
+    "cpi": {
+      "provider": "bls",
+      "unit": "index",
+      "code": "CUUR0000SA0"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; font-src data:; frame-src 'self' about:; img-src data:; script-src 'sha256-@@HASH@@' 'sha256-@@CHILD@@' 'wasm-unsafe-eval'; base-uri 'none'; form-action 'none'">
+<title>Veribind · Revision dashboard</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="vb-bar">
+<a href="#main" class="kd-brand">@@LOGO@@ Veribind <small>@@TAGLINE@@</small></a>
+<nav aria-label="Main"><a href="#main" aria-current="page">Dashboard</a><button class="launch">Studio</button><button class="launch" data-view="bench">Benchmark</button><button id="teamLink">Team</button><button id="guideLink">Guide</button></nav>
+<div class="vb-tools"><span class="local-state">Local data</span>@@TOOLS@@</div></header>
+<main id="main" class="wrap">
+<section id="explorer">
+<div class="hero row between"><div><h1>Revision dashboard</h1><p>See which published claims lost support, recovered or only changed in value.</p></div>
+<div class="row"><button id="copyView"><span data-i="link"></span>Copy view</button><button id="download"><span data-i="down"></span>Export CSV</button><button id="scanStart" disabled>Scan text</button><button id="reviewStart" disabled>Review bulletin</button><button class="primary" id="compareStart" disabled>Compare releases →</button></div></div>
+<noscript>Enable JavaScript and WebAssembly to explore the bundled data.</noscript>
+<p role="alert" id="error" hidden></p>
+<div class="row between controls">
+<div class="toggle" id="regions" role="group" aria-label="Collection"><button data-group="all" aria-pressed="true">All panels</button><button data-group="us">US</button><button data-group="estat">Eurostat</button><button data-group="uk">UK</button><button data-group="ca">Canada</button></div>
+<div class="row query"><label class="find"><span data-i="search"></span><input type="search" id="search" placeholder="Search claims" maxlength="90" aria-label="Search claims"><kbd>/</kbd></label><select id="period" aria-label="Reference period"><option value="">All quarters</option></select><button id="reset" aria-label="Reset dashboard" title="Reset dashboard"><span data-i="reset"></span></button></div>
+</div>
+<div id="stats" class="stats box"></div>
+<div id="results">
+<div class="grid">
+<section class="box path" id="path">
+<div class="row between"><h2>Release path</h2><span class="mono" id="where"></span></div>
+<p id="statement"></p>
+<div id="plot"></div>
+<div id="editions" aria-label="Select release"></div>
+<div class="row setting"><label for="slider">Threshold</label><input type="range" id="slider" aria-label="Claim threshold"><output id="out"></output><button id="undo" class="quiet" title="Restore published threshold" aria-label="Restore published threshold"><span data-i="reset"></span></button></div>
+</section>
+<section class="box outcomes"><div class="row between"><h2>Revision outcomes</h2><button class="quiet" id="about" aria-label="How outcomes are calculated" title="How outcomes are calculated"><span data-i="help"></span></button></div>
+<div class="distribution"><div id="ring"></div><div id="legend"></div></div>
+<div class="path-note"><p id="extra"></p><button id="missed" class="quiet"></button></div>
+</section>
+</div>
+<div class="grid lower">
+<section class="box register"><div class="row between"><div class="row"><h2>Claim explorer</h2><span id="count" class="mono"></span></div>
+<select id="impact" aria-label="Filter claims by impact"><option value="">All outcomes</option><option value="conclusion_changed">Conclusion changed</option><option value="value_changed">Value changed</option><option value="unchanged">Unchanged</option><option value="indeterminate">Indeterminate</option><option value="missed">Missed by endpoints</option><option value="flip">Any reversal</option></select></div>
+<div class="columns"><span>Claim</span><span>Initial</span><span>Latest</span><span>Flips</span></div>
+<div id="list"></div></section>
+<section class="box details" id="evidence"><div class="row between"><h2>Release evidence</h2><span id="outcome"></span></div>
+<p class="mono" id="stamp"></p><p id="math"></p><p id="explain" aria-live="polite"></p>
+<div id="operands"></div>
+<div class="row between binding"><span class="mono" id="binding"></span><button class="launch primary">Open in Studio →</button></div>
+</section>
+</div>
+<p class="note">Revision-50.1 · Illustrative claims on selected official releases. Counts, filters and CSV use the original thresholds. The slider tests a scenario in the selected claim.</p>
+</div>
+<div id="empty" hidden class="box"><h2>No matching claims</h2><button class="quiet" id="clear">Reset filters</button></div>
+</section>
+@@REVIEW@@
+@@SCAN@@
+@@COMPARE@@
+</main>
+@@FOOT@@
+<dialog id="guide"><div class="row between"><h2>Veribind guide</h2><button class="quiet close" aria-label="Close guide">×</button></div>
+<h3>Explore a revision</h3><p>Select a claim and step through the release dates. The dashed line marks the threshold. Adjust it to test a scenario, then open the claim in Studio to inspect the formula and sources.</p>
+<h3>How outcomes are calculated</h3>
+<p>A changed conclusion means opposite support at the two endpoints. A value change keeps the same support. Equal values count as unchanged. A missing endpoint makes the result indeterminate. Flips count opposing decisions in adjacent releases with sufficient evidence.</p>
+<h3>Compare releases</h3><p>Open the worked comparison to see all four statements, including a loss and recovery between the endpoints. For your own draft, confirm its readings in Scan text, then choose Compare update and select a newer panel.</p><h3>Use your own bulletin</h3><p>Choose Scan text to find numbers in English or Turkish prose, then confirm each formula and comparison. Choose Review bulletin for a v2 panel and its Markdown documents. Choose Studio → Open for JSON, CSV, Excel, SQLite or Parquet. Export a review session to keep your notes. Studio runs locally.</p>
+<h3>Related projects</h3><div id="related"></div>
+</dialog>
+<dialog id="teamGuide"><div class="row between"><h2>Team workspace</h2><button class="quiet close" aria-label="Close team guide">×</button></div>
+<p>For shared decisions, start the server from the extracted repository. Keep the owner token private.</p>
+<pre><code id="commands">python scripts/configure.py
+docker compose up -d --build --wait
+docker compose exec api python -m team init \
+  --workspace Research --owner Editor</code></pre>
+<div class="row"><button id="copy">Copy commands</button><a class="primary" id="desk" href="/team" target="_blank" rel="noopener">Open team workspace →</a><a id="api" href="/openapi.json">OpenAPI ↓</a></div></dialog>
+<dialog id="linkbox"><div class="row between"><h2>Copy view</h2><button class="quiet close" aria-label="Close view link">×</button></div><p id="linkNote"></p><input readonly aria-label="Current view" id="linkValue"></dialog>
+<dialog id="overlay"><div class="return"><button id="back">← Dashboard</button><span>Veribind Studio</span></div><iframe title="Veribind Studio" id="studio"></iframe></dialog>
+<script>@@SCRIPT@@</script>
+<!-- @@NOTICES@@ -->
+</body></html>

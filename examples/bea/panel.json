@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "context": "United States · Real activity and prices · Annualized change from the preceding quarter",
+  "period": "2025-Q1",
+  "published": "2025-05-29",
+  "as_of": "2025-06-26",
+  "series": [
+    {"id":"sales","label":"Real final sales growth for private domestic purchasers","unit":"percent"},
+    {"id":"gdp","label":"Real GDP growth","unit":"percent"},
+    {"id":"gdi","label":"Real GDI growth","unit":"percent"},
+    {"id":"pce","label":"PCE inflation","unit":"percent"}
+  ],
+  "releases": [
+    {
+      "date":"2025-04-30","label":"Advance estimate",
+      "source":"https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate",
+      "observations":[{"id":"sales","value":"3.0"},{"id":"gdp","value":"-0.3"},{"id":"pce","value":"3.6"}]
+    },
+    {
+      "date":"2025-05-29","label":"Second estimate",
+      "source":"https://www.bea.gov/news/2025/gross-domestic-product-second-estimate-corporate-profits-preliminary-estimate-1st-quarter",
+      "observations":[{"id":"sales","value":"2.5"},{"id":"gdp","value":"-0.2"},{"id":"gdi","value":"-0.2"},{"id":"pce","value":"3.6"}]
+    },
+    {
+      "date":"2025-06-26","label":"Third estimate",
+      "source":"https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits",
+      "observations":[{"id":"sales","value":"1.9"},{"id":"gdp","value":"-0.5"},{"id":"gdi","value":"0.2"},{"id":"pce","value":"3.7"}]
+    },
+    {
+      "date":"2025-09-25","label":"Annual update",
+      "source":"https://www.bea.gov/news/2025/gross-domestic-product-2nd-quarter-2025-third-estimate-gdp-industry-corporate-profits",
+      "observations":[{"id":"sales","value":"1.9"},{"id":"gdp","value":"-0.6"},{"id":"gdi","value":"1.0"},{"id":"pce","value":"3.4"}]
+    }
+  ],
+  "claims": [
+    {"id":"gap","left":"sales","minus":"gdp","op":"ge","threshold":"2.5","unit":"pp"},
+    {"id":"output","left":"gdp","op":"lt","threshold":"0","unit":"percent"},
+    {"id":"income","left":"gdi","op":"le","threshold":"0","unit":"percent"},
+    {"id":"prices","left":"pce","op":"ge","threshold":"3.5","unit":"percent"}
+  ]
+}

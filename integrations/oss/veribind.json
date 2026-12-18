@@ -1,0 +1,41 @@
+{
+  "id": "veribind",
+  "name": "Veribind",
+  "url": "https://veribind.korayoner.dev/",
+  "line": "which claims changed after a data revision?",
+  "repo": "onerkoray/veribind",
+  "licence": "Apache-2.0",
+  "group": "Verification",
+  "detail": "Replay published claims against dated releases and see whether their conclusions changed. Explore 50 examples, then check your own files in Studio.",
+  "action": "Open dashboard",
+  "insight": "The gap fell below 2.5 points in June and recovered in September. Comparing only May and September misses both reversals.",
+  "tags": "Publication review · Revision history · Rust · WebAssembly",
+  "sample": "US sales growth minus GDP growth",
+  "columns": [
+    "Release",
+    "Gap",
+    "At least 2.5 pp"
+  ],
+  "rows": [
+    [
+      "29 May",
+      "2.7 pp",
+      "Yes"
+    ],
+    [
+      "26 Jun",
+      "2.4 pp",
+      "No"
+    ],
+    [
+      "25 Sep",
+      "2.5 pp",
+      "Yes"
+    ]
+  ],
+  "highlight": [
+    1
+  ],
+  "related": "claimtrace",
+  "mark": "<path fill=\"none\" d=\"M5 15.5h22\" stroke=\"#8b919a\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/><path fill=\"none\" d=\"m7 9 9 14 9-13\" stroke=\"#7d93f0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"7\" cy=\"9\" r=\"2.7\" fill=\"#7d93f0\"/><circle cx=\"16\" cy=\"23\" r=\"3.1\" fill=\"#c88626\"/><circle cx=\"25\" cy=\"10\" r=\"2.7\" fill=\"#7d93f0\"/>"
+}

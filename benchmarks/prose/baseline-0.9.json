@@ -1,0 +1,186 @@
+{
+  "suite": "prose-72.1",
+  "languages": {
+    "tr": {
+      "tp": 24,
+      "fp": 10,
+      "fn": 0,
+      "controls": 12,
+      "rejected": 7,
+      "hints": 14,
+      "hits": 14,
+      "precision": 0.7058823529411765,
+      "recall": 1,
+      "exact_with_operator": 0.5833333333333334
+    },
+    "en": {
+      "tp": 24,
+      "fp": 12,
+      "fn": 0,
+      "controls": 12,
+      "rejected": 5,
+      "hints": 16,
+      "hits": 14,
+      "precision": 0.6666666666666666,
+      "recall": 1,
+      "exact_with_operator": 0.5833333333333334
+    }
+  },
+  "errors": [
+    [
+      3,
+      "operator"
+    ],
+    [
+      4,
+      "operator"
+    ],
+    [
+      8,
+      "operator"
+    ],
+    [
+      10,
+      "operator"
+    ],
+    [
+      15,
+      "extra"
+    ],
+    [
+      16,
+      "extra"
+    ],
+    [
+      17,
+      "operator"
+    ],
+    [
+      18,
+      "operator"
+    ],
+    [
+      22,
+      "operator"
+    ],
+    [
+      23,
+      "operator"
+    ],
+    [
+      24,
+      "operator"
+    ],
+    [
+      25,
+      "operator"
+    ],
+    [
+      27,
+      "control"
+    ],
+    [
+      28,
+      "control"
+    ],
+    [
+      30,
+      "control"
+    ],
+    [
+      31,
+      "control"
+    ],
+    [
+      33,
+      "control"
+    ],
+    [
+      39,
+      "operator"
+    ],
+    [
+      43,
+      "operator"
+    ],
+    [
+      45,
+      "operator"
+    ],
+    [
+      47,
+      "operator"
+    ],
+    [
+      49,
+      "operator"
+    ],
+    [
+      50,
+      "operator"
+    ],
+    [
+      51,
+      "extra"
+    ],
+    [
+      52,
+      "extra"
+    ],
+    [
+      53,
+      "operator"
+    ],
+    [
+      56,
+      "operator"
+    ],
+    [
+      60,
+      "operator"
+    ],
+    [
+      61,
+      "operator"
+    ],
+    [
+      62,
+      "control"
+    ],
+    [
+      64,
+      "control"
+    ],
+    [
+      67,
+      "control"
+    ],
+    [
+      69,
+      "control"
+    ],
+    [
+      71,
+      "control"
+    ],
+    [
+      72,
+      "control"
+    ],
+    [
+      73,
+      "control"
+    ]
+  ],
+  "excerpts": {
+    "passages": 8,
+    "expressions": 12,
+    "found": 12,
+    "extra": 1,
+    "operators": 0,
+    "correctOperators": 0,
+    "declineChecks": 0
+  },
+  "sha256": "307cc927cbe0531d710810e7567bab9518a8e23e3ebdeb6fdc31f03638cbbbdf",
+  "excerpts_sha256": "dbafd2b2bac70b115f8571ef6ddf700dc20738a4bc74ef3b58d3cbe49d55dc6d"
+}

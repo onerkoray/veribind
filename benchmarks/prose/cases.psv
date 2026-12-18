@@ -1,0 +1,73 @@
+lang|text|span|value|unit|op
+tr|Fark en az 2,5 yüzde puan oldu.|2,5 yüzde puan|2.5|pp|ge
+tr|Artış %3’ü aştı.|%3|3|percent|gt
+tr|Enflasyon %5’i geçmedi.|%5|5|percent|le
+tr|Kayıp en fazla 15 baz puan oldu.|15 baz puan|15|bps|le
+tr|Büyüme yüzde 2,75 olarak açıklandı.|yüzde 2,75|2.75|percent|eq
+tr|Üretim %0,7’nin altında kaldı.|%0,7|0.7|percent|lt
+tr|Üretim %0,7’nin altına düşmedi.|%0,7|0.7|percent|ge
+tr|Oran %2,5’in üzerinde gerçekleşti.|%2,5|2.5|percent|gt
+tr|Satış 42 binin üzerine çıktı.|42 binin|42000|count|gt
+tr|Toplam 1,2 milyon oldu.|1,2 milyon|1200000|count|eq
+tr|Artış 130.000 eşiğini aştı.|130.000|130000||gt
+tr|Sonuç en az %-1,2 oldu.|%-1,2|-1.2|percent|ge
+tr|Gösterge tam olarak 103,55 endeks puanı oldu.|103,55 endeks puanı|103.55|index|eq
+tr|2025 yılında büyüme %2 oldu.|%2|2|percent|eq
+tr|3 Mayıs 2025 itibarıyla artış en az %4 oldu.|%4|4|percent|ge
+tr|Raporda **%4,5** olarak açıklandı.|%4,5|4.5|percent|eq
+tr|Tahmin %3’ün üzerine çıkmadı.|%3|3|percent|le
+tr|Büyüme yüzde 4 seviyesinin altında gerçekleşti.|yüzde 4|4|percent|lt
+tr|Değer ≥ 15,4 baz puan.|15,4 baz puan|15.4|bps|ge
+tr|İstihdam 139 bin olarak açıklandı.|139 bin|139000|count|eq
+tr|Fiyat artışı %4'ten fazla oldu.|%4|4|percent|gt
+tr|İndirim %10'dan az gerçekleşti.|%10|10|percent|lt
+tr|Maliyet %3’ü aşmadı.|%3|3|percent|le
+tr|Nüfus 1,45 milyara ulaştı.|1,45 milyara|1450000000|count|eq
+tr|Dosya 12.03.2025 tarihinde güncellendi.||||
+tr|Satış yaklaşık 150 bin oldu.||||
+tr|Artış %3 civarında gerçekleşti.||||
+tr|Güncelleme 2025-08-01 tarihinde yapıldı.||||
+tr|Bölüm 4, sayfa 18.||||
+tr|Enflasyon %2 ile %4 arasında kaldı.||||
+tr|Toplam 130 bin TL oldu.||||
+tr|İlk çeyrek 2025 yılında sona erdi.||||
+tr|Kayıt https://example.org/veri/2025/04 üzerinden açıldı.||||
+tr|Beklenti %3–%5 aralığında.||||
+tr|Ölçüm saat 11:45 itibarıyla bitti.||||
+tr|Toplam 2,5 trilyon dolar.||||
+en|Sales rose by at least 2.5 percentage points.|2.5 percentage points|2.5|pp|ge
+en|Inflation was no more than 3.5%.|3.5%|3.5|percent|le
+en|Payrolls exceeded 139,000.|139,000|139000||gt
+en|The index was exactly 109.3 index points.|109.3 index points|109.3|index|eq
+en|The rate was below −0.2%.|−0.2%|-0.2|percent|lt
+en|The difference did not exceed 10 bps.|10 bps|10|bps|le
+en|Credit grew by more than 1.25 percent.|1.25 percent|1.25|percent|gt
+en|The gap was fewer than 9 basis points.|9 basis points|9|bps|lt
+en|Volume reached 1.2 million.|1.2 million|1200000|count|eq
+en|The change was no less than 0.25 pp.|0.25 pp|0.25|pp|ge
+en|The gap was at most 5 basis points.|5 basis points|5|bps|le
+en|Output fell short of 42 thousand.|42 thousand|42000|count|lt
+en|The rate never fell below 1.5%.|1.5%|1.5|percent|ge
+en|In 2025, GDP growth was 1.7%.|1.7%|1.7|percent|eq
+en|On June 6, 2025, employment was above 125,000.|125,000|125000||gt
+en|GDP growth was **3.2%**.|3.2%|3.2|percent|eq
+en|The spread was under 15 bps.|15 bps|15|bps|lt
+en|Total demand was over 2.3 billion.|2.3 billion|2300000000|count|gt
+en|The result matched 30%.|30%|30|percent|eq
+en|Unit costs were at least 0.8%.|0.8%|0.8|percent|ge
+en|Prices increased by less than 7%.|7%|7|percent|lt
+en|The reading was ≤ 1.5%.|1.5%|1.5|percent|le
+en|The spread was higher than 1.30 pp.|1.30 pp|1.30|pp|gt
+en|The revision was lower than 0.04%.|0.04%|0.04|percent|lt
+en|The change was about 2.5%.||||
+en|A range of 2% to 3% was reported.||||
+en|See page 4 of the report.||||
+en|Last revised on 2025-07-03.||||
+en|Time of release was 08:30.||||
+en|The spread was between 3 and 5 pp.||||
+en|The total was USD 2.4 million.||||
+en|Refer to table 12, figure 3.||||
+en|Costs reached $125,000.||||
+en|GDP grew by nearly 4%.||||
+en|See https://example.org/?q=42 for details.||||
+en|The review took place in 2024.||||

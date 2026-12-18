@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  font: 14px/1.5 var(--kd-sans);
+  background: var(--kd-bg);
+  color: var(--kd-text);
+  --blue: var(--kd-accent);
+  --border: var(--kd-line2);
+  --muted: var(--kd-muted);
+  --surface: var(--kd-panel);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button,
+a,
+input[type='range'],
+select,
+summary {
+  cursor: pointer;
+}
+button,
+.primary,
+.secondary,
+select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--kd-raise);
+  border: 1px solid var(--border);
+  min-height: 38px;
+  padding: 7px 14px;
+  font: 550 13px/1.4 var(--kd-sans);
+  border-radius: var(--kd-radius);
+}
+button:hover:not(:disabled),
+.secondary:hover {
+  background: var(--kd-accent-bg);
+}
+button.primary,
+.primary,
+form button:not(.secondary),
+#select,
+#save {
+  background: var(--blue);
+  color: var(--kd-bg);
+  border-color: transparent;
+}
+button.primary:hover,
+.primary:hover,
+form button:not(.secondary):hover,
+#select:hover,
+#save:hover {
+  background: color-mix(in srgb, var(--blue) 85%, var(--kd-text));
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wrap {
+  width: min(1216px, 94%);
+  margin-inline: auto;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.between {
+  justify-content: space-between;
+}
+.eyebrow,
+.mono,
+code,
+pre {
+  font: 12px/1.5 var(--kd-mono);
+  color: var(--muted);
+}
+.eyebrow {
+  font-weight: 500;
+}
+.secondary {
+  color: var(--kd-text);
+}
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--kd-radius-box);
+  min-width: 0;
+}
+.quiet {
+  color: var(--blue);
+  border: none;
+  padding: 0;
+  background: none;
+  min-height: 28px;
+}
+[role='alert'] {
+  color: color-mix(in srgb, var(--kd-bad) 58%, var(--kd-text));
+  padding: 12px;
+  background: var(--kd-bad-bg);
+}

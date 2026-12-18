@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "context": "ABD istihdamı · Geçmiş yayın provası",
+  "period": "2025-05",
+  "published": "2025-06-09",
+  "as_of": "2025-06-09",
+  "sources": [
+    {
+      "id": "bls",
+      "label": "US Bureau of Labor Statistics",
+      "releases": [
+        {
+          "date": "2025-06-06",
+          "label": "May release",
+          "source": "https://www.bls.gov/news.release/archives/empsit_06062025.htm",
+          "observations": [
+            {
+              "id": "payroll",
+              "value": "139000"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "payroll",
+      "source": "bls",
+      "label": "Total nonfarm payroll employment change",
+      "unit": "count"
+    }
+  ],
+  "claims": [
+    {
+      "id": "announced",
+      "document": "bulten.md",
+      "line": 5,
+      "subject": "ABD’de mayıs ayındaki tarım dışı istihdam artışı",
+      "formula": "payroll",
+      "op": "eq",
+      "threshold": "139000",
+      "unit": "count"
+    },
+    {
+      "id": "expectation",
+      "document": "bulten.md",
+      "line": 7,
+      "subject": "ABD’de mayıs ayındaki tarım dışı istihdam artışı",
+      "formula": "payroll",
+      "op": "gt",
+      "threshold": "130000",
+      "unit": "count"
+    }
+  ]
+}

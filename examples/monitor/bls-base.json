@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "period": "2025-01",
+  "context": "US · consumer prices",
+  "published": "2026-12-17",
+  "as_of": "2026-12-17",
+  "sources": [
+    {
+      "id": "bls",
+      "label": "BLS",
+      "releases": [
+        {
+          "date": "2026-12-17",
+          "label": "Observed UTC",
+          "source": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2025&endyear=2025",
+          "observations": [
+            {
+              "id": "cpi",
+              "value": "317.671"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "cpi",
+      "source": "bls",
+      "label": "US CPI-U unadjusted",
+      "unit": "index"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cpi",
+      "document": "bls.md",
+      "line": 3,
+      "subject": "US CPI-U unadjusted",
+      "formula": "cpi",
+      "op": "eq",
+      "threshold": "317.671",
+      "unit": "index"
+    }
+  ]
+}

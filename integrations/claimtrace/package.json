@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "name": "veribind-claimtrace-bridge",
+  "type": "module",
+  "dependencies": {
+    "claimtrace": "0.2.0"
+  }
+}

@@ -1,0 +1,53 @@
+name: Team pilot
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-bookworm
+        env:
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 4s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: rustup toolchain install 1.88.0 --profile minimal --target wasm32-unknown-unknown
+      - run: cargo +1.88.0 build --locked
+      - run: cargo +1.88.0 build --locked --release -p veribind-wasm --target wasm32-unknown-unknown
+      - run: npm ci --ignore-scripts --prefix adapters
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r team/requirements.txt playwright
+          .venv/bin/playwright install chromium
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - run: python scripts/build_studio.py && python scripts/build_site.py
+      - run: python -m unittest discover -s team/tests -v
+      - run: python -m unittest discover -s team/tests -v
+        env:
+          VERIBIND_TEST_POSTGRES: postgresql://postgres:local_test_only@127.0.0.1/postgres
+      - run: python -m scripts.team_smoke
+      - name: Restore disposable workspaces
+        run: |
+          python -m scripts.recovery
+          export PATH="$(pg_config --bindir):$PATH"
+          python -m scripts.recovery --postgres
+      - run: |
+          python scripts/configure.py
+          docker compose config --quiet
+          docker compose up -d --build --wait --wait-timeout 150
+          curl --fail http://127.0.0.1:8080/health
+      - if: always()
+        run: test ! -f .env || docker compose down --volumes

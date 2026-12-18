@@ -1,0 +1,59 @@
+{
+  "veribind_scan": 2,
+  "engine": "1.0.0-rc.1",
+  "locale": "tr",
+  "text_sha256": "1b0eb4c161e4d20958a54f1b3737d825b58b076c43cfc17f8be02e19ebc9d29c",
+  "panel_sha256": "0ff3d6f62de7eeee4d0ff152769cf061a220843ef0249d56b31a09e79ff142d4",
+  "entries": [
+    {
+      "line": 1,
+      "start": 42,
+      "end": 49,
+      "decision": {
+        "claim": "announced",
+        "op": "eq"
+      },
+      "result": {
+        "threshold": "139000",
+        "unit": "count",
+        "formula": "payroll",
+        "impact": "unchanged",
+        "flips": 0,
+        "review": false,
+        "timeline": [
+          {
+            "date": "2025-06-09",
+            "value": "139000",
+            "status": "supported",
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "line": 1,
+      "start": 70,
+      "end": 77,
+      "decision": {
+        "claim": "expectation",
+        "op": "gt"
+      },
+      "result": {
+        "threshold": "130000",
+        "unit": "count",
+        "formula": "payroll",
+        "impact": "unchanged",
+        "flips": 0,
+        "review": false,
+        "timeline": [
+          {
+            "date": "2025-06-09",
+            "value": "139000",
+            "status": "supported",
+            "reason": null
+          }
+        ]
+      }
+    }
+  ]
+}

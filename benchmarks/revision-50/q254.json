@@ -1,0 +1,149 @@
+{
+  "version": 2,
+  "context": "European economies · 2025-Q4",
+  "period": "2025-Q4",
+  "published": "2026-01-30",
+  "as_of": "2026-03-06",
+  "sources": [
+    {
+      "id": "estat",
+      "label": "Eurostat",
+      "releases": [
+        {
+          "date": "2026-01-30",
+          "label": "Preliminary flash",
+          "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-30012026-ap",
+          "observations": [
+            {
+              "id": "ie",
+              "value": "-0.6"
+            },
+            {
+              "id": "at",
+              "value": "0.2"
+            },
+            {
+              "id": "be",
+              "value": "0.2"
+            },
+            {
+              "id": "pt",
+              "value": "0.8"
+            }
+          ]
+        },
+        {
+          "date": "2026-03-06",
+          "label": "GDP and employment",
+          "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-06032026-ap",
+          "observations": [
+            {
+              "id": "ie",
+              "value": "-3.8"
+            },
+            {
+              "id": "at",
+              "value": "0"
+            },
+            {
+              "id": "be",
+              "value": "0.1"
+            },
+            {
+              "id": "pt",
+              "value": "0.9"
+            },
+            {
+              "id": "dk",
+              "value": "0.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "ie",
+      "label": "Ireland GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "at",
+      "label": "Austria GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "be",
+      "label": "Belgium GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "pt",
+      "label": "Portugal GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "dk",
+      "label": "Denmark GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    }
+  ],
+  "claims": [
+    {
+      "id": "level",
+      "document": "q254.md",
+      "line": 5,
+      "subject": "Ireland GDP growth",
+      "formula": "ie",
+      "op": "lt",
+      "threshold": "-1",
+      "unit": "percent"
+    },
+    {
+      "id": "boundary",
+      "document": "q254.md",
+      "line": 6,
+      "subject": "Austria GDP growth",
+      "formula": "at",
+      "op": "gt",
+      "threshold": "0",
+      "unit": "percent"
+    },
+    {
+      "id": "pair",
+      "document": "q254.md",
+      "line": 7,
+      "subject": "Simple mean for Belgium and Portugal in GDP growth",
+      "formula": "mean(be, pt)",
+      "op": "eq",
+      "threshold": "0.5",
+      "unit": "percent"
+    },
+    {
+      "id": "control",
+      "document": "q254.md",
+      "line": 8,
+      "subject": "Portugal GDP growth minus Belgium GDP growth",
+      "formula": "pt - be",
+      "op": "gt",
+      "threshold": "0.5",
+      "unit": "pp"
+    },
+    {
+      "id": "late",
+      "document": "q254.md",
+      "line": 9,
+      "subject": "Denmark GDP growth",
+      "formula": "dk",
+      "op": "eq",
+      "threshold": "0.2",
+      "unit": "percent"
+    }
+  ]
+}

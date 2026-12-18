@@ -1,0 +1,139 @@
+{
+  "version": 2,
+  "context": "Canada · first-quarter expenditure",
+  "period": "2025-Q1",
+  "published": "2025-05-30",
+  "as_of": "2025-08-29",
+  "sources": [
+    {
+      "id": "statcan",
+      "label": "Statistics Canada",
+      "releases": [
+        {
+          "date": "2025-05-30",
+          "label": "First-quarter release",
+          "source": "https://www150.statcan.gc.ca/n1/daily-quotidien/250530/dq250530a-eng.htm",
+          "observations": [
+            {
+              "id": "gdp",
+              "value": "0.5"
+            },
+            {
+              "id": "exports",
+              "value": "1.6"
+            },
+            {
+              "id": "imports",
+              "value": "1.1"
+            },
+            {
+              "id": "spend",
+              "value": "0.3"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-29",
+          "label": "Second-quarter release · revised Q1",
+          "source": "https://www150.statcan.gc.ca/n1/daily-quotidien/250829/dq250829a-eng.htm",
+          "observations": [
+            {
+              "id": "gdp",
+              "value": "0.5"
+            },
+            {
+              "id": "exports",
+              "value": "1.4"
+            },
+            {
+              "id": "imports",
+              "value": "0.9"
+            },
+            {
+              "id": "spend",
+              "value": "0.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "gdp",
+      "label": "Real GDP growth",
+      "source": "statcan",
+      "unit": "percent"
+    },
+    {
+      "id": "exports",
+      "label": "Export growth",
+      "source": "statcan",
+      "unit": "percent"
+    },
+    {
+      "id": "imports",
+      "label": "Import growth",
+      "source": "statcan",
+      "unit": "percent"
+    },
+    {
+      "id": "spend",
+      "label": "Household spending growth",
+      "source": "statcan",
+      "unit": "percent"
+    }
+  ],
+  "claims": [
+    {
+      "id": "aggregate",
+      "document": "ca.md",
+      "line": 5,
+      "subject": "GDP growth",
+      "formula": "gdp",
+      "op": "ge",
+      "threshold": "0.5",
+      "unit": "percent"
+    },
+    {
+      "id": "exports",
+      "document": "ca.md",
+      "line": 6,
+      "subject": "Export growth",
+      "formula": "exports",
+      "op": "gt",
+      "threshold": "1.5",
+      "unit": "percent"
+    },
+    {
+      "id": "imports",
+      "document": "ca.md",
+      "line": 7,
+      "subject": "Import growth",
+      "formula": "imports",
+      "op": "ge",
+      "threshold": "0.5",
+      "unit": "percent"
+    },
+    {
+      "id": "trade",
+      "document": "ca.md",
+      "line": 8,
+      "subject": "Export minus import growth",
+      "formula": "exports - imports",
+      "op": "eq",
+      "threshold": "0.5",
+      "unit": "pp"
+    },
+    {
+      "id": "spending",
+      "document": "ca.md",
+      "line": 9,
+      "subject": "Household spending growth",
+      "formula": "spend",
+      "op": "le",
+      "threshold": "0.2",
+      "unit": "percent"
+    }
+  ]
+}

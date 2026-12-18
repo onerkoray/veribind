@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "period": "2025-Q1",
+  "context": "US economic brief",
+  "published": "2025-05-29",
+  "as_of": "2025-05-29",
+  "sources": [
+    {
+      "id": "bea",
+      "label": "Bureau of Economic Analysis",
+      "releases": [
+        {
+          "date": "2025-04-30",
+          "label": "Advance estimate",
+          "source": "https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-advance-estimate",
+          "observations": [
+            {
+              "id": "gdp",
+              "value": "-0.3"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-29",
+          "label": "Second estimate",
+          "source": "https://www.bea.gov/news/2025/gross-domestic-product-second-estimate-corporate-profits-preliminary-estimate-1st-quarter",
+          "observations": [
+            {
+              "id": "gdp",
+              "value": "-0.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "gdp",
+      "label": "Real GDP growth",
+      "unit": "percent",
+      "source": "bea"
+    }
+  ],
+  "claims": [
+    {
+      "id": "output",
+      "subject": "Real GDP growth",
+      "op": "ge",
+      "threshold": "-0.3",
+      "formula": "gdp",
+      "document": "output.md",
+      "line": 3,
+      "unit": "percent"
+    }
+  ]
+}

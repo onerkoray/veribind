@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>When a published comparison changes · Veribind</title>
+<style>
+@font-face{font-family:Inter;src:url('../web/fonts/inter-latin-wght-normal.woff2');font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#14253b;font:11pt/1.52 Georgia,'DejaVu Serif',serif}
+article{width:210mm;height:296mm;padding:17mm 19mm;position:relative;break-after:page}
+article:last-of-type{break-after:auto}
+article:not(:first-of-type){font-size:10.5pt;line-height:1.46}article:not(:first-of-type) h1{font-size:25pt} article:not(:first-of-type) h2{margin-top:12pt}
+header,footer{display:flex;justify-content:space-between;color:#445572;align-items:center;font:600 8.5pt Inter,sans-serif;letter-spacing:.07em}
+header{border-bottom:1.5pt solid #24395c;padding-bottom:10pt;margin-bottom:19pt}
+footer{position:absolute;bottom:13mm;left:19mm;right:19mm;border-top:1px solid #c7d4df;padding-top:8pt}
+b,th,h1,h2,h3,strong{font-family:Inter,sans-serif}
+h1{font-size:27pt;line-height:1.1;letter-spacing:-.04em;margin:10pt 0 12pt;font-weight:740}
+h2{font-size:15pt;letter-spacing:-.03em;margin:16pt 0 5pt}
+p{margin:0 0 8pt}
+.tag{font:700 9pt Inter,sans-serif;letter-spacing:.1em;color:#4059ba}
+.intro{font:450 12pt/1.45 Inter,sans-serif;color:#344967;margin:11pt 0 16pt}
+aside{margin:12pt 0;background:#eff4fa;padding:12pt 14pt;border-radius:6pt;font:10pt/1.5 Inter,sans-serif}
+table{width:100%;border-collapse:collapse;font:10pt Inter,sans-serif;margin:9pt 0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;border-bottom:1px solid #cdd6e4;padding:7pt 4pt}
+th{background:#edf1f8;font-size:9pt}
+.caption,.refs{color:#475976;font:9.5pt/1.48 Inter,sans-serif}
+a{color:#304baf;text-underline-offset:2px}
+.refs div{margin:6pt 0}
+.trace{display:grid;grid-template-columns:repeat(3,1fr);gap:9pt;margin:11pt 0}
+.trace div{padding:10pt;background:#e1f6ef;border-top:3pt solid #167a69;color:#135d52;font:600 9pt Inter}
+.trace div:nth-child(2){background:#fcece7;border-color:#c05130;color:#9f3c27}
+.trace strong{display:block;font-size:22pt;font-weight:650;letter-spacing:-.05em;margin:5pt 0}
+code{font-size:.93em}
+</style>
+<article>
+<header><span>VERIBIND &nbsp; / &nbsp; METHODS</span><span>WORKING PAPER &nbsp; · &nbsp; 18 DEC 2026</span></header>
+<div class="tag">KORAY ÖNER &nbsp; / &nbsp; RESEARCH DRAFT</div>
+<h1>When a published comparison changes</h1>
+<div class="intro">Replaying quantitative claims through successive statistical releases</div>
+<p><b>Abstract.</b> A sentence can be supported when written, lose support after a revision and recover by the time an editor checks it. We test how much an endpoint comparison omits in 50 constructed claims tied to 25 statistical releases. Comparing first and last support identifies 21 changes. Replaying all supplied releases identifies 25 claims with at least one reversal. The four additional cases include two recoveries and two claims initially lacking evidence. These counts describe a deliberately selected test set.</p>
+<h2>1 &nbsp; A threshold in a quarterly bulletin</h2>
+<p>Consider an illustrative statement about US growth in the first quarter of 2025. Real final sales to private domestic purchasers grew at least 2.5 percentage points faster than real GDP. Both inputs are annualized changes from the preceding quarter. The calculation uses the rates displayed by the Bureau of Economic Analysis [1, 2].</p>
+<div class="trace">
+<div>29 MAY &nbsp; / &nbsp; SUPPORTED<strong>2.7 pp</strong>2.5 − (−0.2)</div>
+<div>26 JUN &nbsp; / &nbsp; CONTRADICTED<strong>2.4 pp</strong>1.9 − (−0.5)</div>
+<div>25 SEP &nbsp; / &nbsp; SUPPORTED<strong>2.5 pp</strong>1.9 − (−0.6)</div>
+</div>
+<p class="caption">Figure 1. Same quarter, three information dates. Equality satisfies the inclusive threshold. A comparison in September would miss the June loss of support.</p>
+<h2>2 &nbsp; What the comparison measures</h2>
+<p>Vintage archives such as ALFRED preserve earlier observations [3]. ClaimTrace links marked numbers to evidence, while asof-contract helps reconstruct past knowledge [4, 5]. Here the unit of study is an explicit predicate bound to a document line. The review question concerns the sequence of answers to that predicate.</p>
+<aside><b>Interpretation.</b> A revised source can change a valid earlier conclusion. A replay cannot decide whether the author chose a meaningful denominator, wrote an accurate paraphrase or should publish a correction.</aside>
+<footer><span>REVISION-50.1 &nbsp; / &nbsp; SOFTWARE 0.8.0-PREVIEW.1</span><span>01 / 03</span></footer>
+</article>
+<article>
+<header><span>VERIBIND &nbsp; / &nbsp; METHODS</span><span>DESIGN &amp; RESULTS</span></header>
+<h1>Counting changes along a path</h1>
+<h2>3 &nbsp; Evidence and decision rule</h2>
+<p>The nine panels cover 2025 Q1 through 2026 Q2. The original four use BEA, BLS, Eurostat, ONS and Statistics Canada observations. Five panels add pairs of Eurostat releases [6]. Each pair compares the preliminary flash estimate with a later GDP and employment table for the same quarter. Intermediate releases outside the panel are unobserved.</p>
+<p>At publication and each later relevant release, select the latest complete snapshot from each contributing source available by that date. Evaluate the fixed expression using exact rational arithmetic on displayed decimals. An absent operand yields insufficient evidence. A flip requires two adjacent determinate states with opposing outcomes. A missing observation interrupts adjacency.</p>
+<p>For claim <i>i</i>, let <i>Fᵢ</i> count these flips and let <i>Eᵢ</i> equal one if its endpoints are supported and contradicted in either order. The comparison asks how often <i>Fᵢ &gt; 0</i> while <i>Eᵢ = 0</i>. The endpoint classification also records numerical movement when support stays constant.</p>
+<h2>4 &nbsp; Results on the fixed cases</h2>
+<table>
+<tr><th>Endpoint classification</th><th>Claims</th><th>With a flip</th><th>Interpretation</th></tr>
+<tr><td>Conclusion changed</td><td>21</td><td>21</td><td>13 lost support, 8 gained it</td></tr>
+<tr><td>Value changed</td><td>14</td><td>2</td><td>Includes both recoveries</td></tr>
+<tr><td>Unchanged</td><td>8</td><td>0</td><td>Equal endpoint values</td></tr>
+<tr><td>Indeterminate</td><td>7</td><td>2</td><td>Initial evidence unavailable</td></tr>
+<tr><td><b>Total</b></td><td><b>50</b></td><td><b>25</b></td><td>29 adjacent flips</td></tr>
+</table>
+<p class="caption">Table 1. Unit of analysis is a claim. Multiple claims share observations and release dates.</p>
+<p>Two recovered claims are the US sales gap and the euro area GDP floor. Two further claims use euro area employment. Both first lack evidence, then change support between the second and third observations. The US cost gap flips three times. Its endpoints capture the change in direction but lose the two intervening transitions.</p>
+<aside><b>Reproduction.</b> Run <code>python scripts/study.py --results dist/reference.csv</code> in the research archive. The four extra case IDs appear under <code>missed_by_endpoints</code>.</aside>
+<footer><span>RESEARCH DRAFT &nbsp; / &nbsp; HUMAN ADJUDICATION PENDING</span><span>02 / 03</span></footer>
+</article>
+<article>
+<header><span>VERIBIND &nbsp; / &nbsp; METHODS</span><span>REPLICATION &amp; LIMITS</span></header>
+<h1>What the tests establish</h1>
+<h2>5 &nbsp; Two implementations</h2>
+<p>The Rust verifier and a separate Python Fraction evaluator agreed on dates, exact values and support across 123 claim-date pairs. Both matched the six endpoint and path fields for all 50 cases. The Python evaluator only implements the expression subset used in these fixtures. Both implementations consume the same transcription. Agreement cannot discover every error in their shared inputs.</p>
+<h2>6 &nbsp; Runtime observations</h2>
+<p>Each timed round replays all nine panels in sequence from preloaded bytes, including JSON decoding. We alternated execution order, discarded five warm-up rounds and measured 50 rounds per method. The quantiles below use nearest ranks.</p>
+<table><tr><th>Execution mode</th><th>Median</th><th>95th percentile</th></tr>
+<tr><td>Rust CLI · nine process launches</td><td>@@CLI50@@ ms</td><td>@@CLI95@@ ms</td></tr>
+<tr><td>WASM · one resident instance</td><td>@@WASM50@@ ms</td><td>@@WASM95@@ ms</td></tr></table>
+<p class="caption">Table 2. @@HOST@@. Startup differs by design. This comparison describes two deployment modes. Raw timings and binary digests are in <code>dist/performance.json</code>.</p>
+<h2>7 &nbsp; Limits and next experiment</h2>
+<p>Thresholds were chosen with knowledge of revisions. Eurostat dominates the extension, and observations within a quarter are dependent. The sample gives no estimate of population error or editorial time saved. Reviewers should independently transcribe sources, annotate blinded cases and adjudicate disagreements before archival. A separate prospective evaluation could freeze predicates before each release and measure review minutes and missed corrections.</p>
+<h2>Sources and software</h2>
+<div class="refs">
+<div>[1] US BEA. <a href="https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits">First quarter 2025, third estimate</a>. 26 June 2025. Comparison table.</div>
+<div>[2] US BEA. <a href="https://www.bea.gov/news/2025/gross-domestic-product-2nd-quarter-2025-third-estimate-gdp-industry-corporate-profits">Annual update</a>. 25 September 2025. First quarter comparison.</div>
+<div>[3] Federal Reserve Bank of St. Louis. <a href="https://fred.stlouisfed.org/docs/api/fred/alfred.html">ALFRED vintage data</a>.</div>
+<div>[4–5] Öner, K. <a href="https://github.com/onerkoray/claimtrace">ClaimTrace</a> and <a href="https://github.com/onerkoray/asof-contract">asof-contract</a>. Software repositories.</div>
+<div>[6] Eurostat. Euro indicators, real GDP by country. <a href="https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-30072026-ap">30 July</a> and <a href="https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07092026-ap">7 September 2026</a>. All release URLs and table locators are included in the dataset.</div>
+</div>
+<footer><span>UNPUBLISHED &nbsp; / &nbsp; NO DOI ASSIGNED</span><span>03 / 03</span></footer>
+</article></html>

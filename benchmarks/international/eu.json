@@ -1,0 +1,150 @@
+{
+  "version": 2,
+  "context": "Euro area and EU · flash estimates",
+  "period": "2025-Q1",
+  "published": "2025-04-30",
+  "as_of": "2025-06-06",
+  "sources": [
+    {
+      "id": "estat",
+      "label": "Eurostat",
+      "releases": [
+        {
+          "date": "2025-04-30",
+          "label": "Preliminary flash",
+          "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-30042025-ap",
+          "observations": [
+            {
+              "id": "ea",
+              "value": "0.4"
+            },
+            {
+              "id": "eu",
+              "value": "0.3"
+            }
+          ]
+        },
+        {
+          "date": "2025-05-15",
+          "label": "Flash",
+          "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-15052025-ap",
+          "observations": [
+            {
+              "id": "ea",
+              "value": "0.3"
+            },
+            {
+              "id": "eu",
+              "value": "0.3"
+            },
+            {
+              "id": "jobs",
+              "value": "0.3"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-06",
+          "label": "GDP and employment",
+          "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-06062025-ap",
+          "observations": [
+            {
+              "id": "ea",
+              "value": "0.6"
+            },
+            {
+              "id": "eu",
+              "value": "0.6"
+            },
+            {
+              "id": "jobs",
+              "value": "0.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "ea",
+      "label": "Euro area GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "eu",
+      "label": "EU GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "jobs",
+      "label": "Euro area employment growth",
+      "source": "estat",
+      "unit": "percent"
+    }
+  ],
+  "claims": [
+    {
+      "id": "floor",
+      "document": "eu.md",
+      "line": 5,
+      "subject": "Euro area GDP growth",
+      "formula": "ea",
+      "op": "ge",
+      "threshold": "0.4",
+      "unit": "percent"
+    },
+    {
+      "id": "ceiling",
+      "document": "eu.md",
+      "line": 6,
+      "subject": "EU GDP growth",
+      "formula": "eu",
+      "op": "lt",
+      "threshold": "0.5",
+      "unit": "percent"
+    },
+    {
+      "id": "jobs",
+      "document": "eu.md",
+      "line": 7,
+      "subject": "Euro area employment growth",
+      "formula": "jobs",
+      "op": "ge",
+      "threshold": "0.25",
+      "unit": "percent"
+    },
+    {
+      "id": "gap",
+      "document": "eu.md",
+      "line": 8,
+      "subject": "Euro area minus EU growth",
+      "formula": "ea - eu",
+      "op": "gt",
+      "threshold": "0",
+      "unit": "pp"
+    },
+    {
+      "id": "spread",
+      "document": "eu.md",
+      "line": 9,
+      "subject": "GDP minus employment growth in the euro area",
+      "formula": "ea - jobs",
+      "op": "ge",
+      "threshold": "0.2",
+      "unit": "pp"
+    },
+    {
+      "id": "positive",
+      "document": "eu.md",
+      "line": 10,
+      "subject": "EU GDP growth",
+      "formula": "eu",
+      "op": "gt",
+      "threshold": "0",
+      "unit": "percent"
+    }
+  ]
+}

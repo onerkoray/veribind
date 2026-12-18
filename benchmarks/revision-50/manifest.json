@@ -1,0 +1,26 @@
+{
+  "version": "revision-50.1",
+  "files": {
+    "benchmarks/international/ca.json": "69854f93369bb5e5af196d4c2ff33fb5211dc20d3d2093ddeb43a251c520e679",
+    "benchmarks/international/ca.md": "a92298d68763b6f3189837a70d33401a817dfb514c51585ea8b77e43d07c128a",
+    "benchmarks/international/eu.json": "65d32ae193142342055407896a28ca2831c0ca9dfcd5fdcf3db7aff68b13d3a7",
+    "benchmarks/international/eu.md": "749567de2948ee240d32ed76739b1ed13dcbdabebb989c9f9c88e5beee025714",
+    "benchmarks/international/expected.csv": "f6a8fcb792be5ce3f3a927ffcd84f16fca444ee3ecae3d8edb3c00bb695bee8f",
+    "benchmarks/international/uk.json": "50bd855c4dc93ff765f963db9c50a86bfcc770bde40d30481eae35cea323f5ba",
+    "benchmarks/international/uk.md": "872d4c23268d63628a8860592600c20b3df16da97e8937ccc26002157df341cd",
+    "examples/us-brief/brief.md": "b8ed134df83735fd98dd1277bc300e0583a2b79be112b004ed82ca32ad4aba2d",
+    "examples/us-brief/labor.md": "dde2578504f6d782028d828eb8071a7977a51563a98aa55739e2925d50d7e5f1",
+    "examples/us-brief/panel.json": "b96163d021f6bedacb58bb8ecb1cd2de7afff72a6b2857a63bb759385b72fbc3",
+    "benchmarks/revision-50/expected.csv": "b144090d919c561b30c766ae4c9dc2046bf5df0072a7d68716f46bff79747974",
+    "benchmarks/revision-50/q252.json": "e26538ef79e6f7d928fec66a10e1729266117adf1bf3270895617842df7a3668",
+    "benchmarks/revision-50/q252.md": "3db4095fb8af931671e6f58c5c921b1b50c20a2d245e4081ee89bfaf4e50fbcf",
+    "benchmarks/revision-50/q253.json": "4f3ae68c000e730743536bd9023dddbaca25bc643b2f77b88aac41cace1bf48c",
+    "benchmarks/revision-50/q253.md": "0876c0c18cb386e582d69bdd6b61a42b14694f93a063bc2c079da7c2b13279d6",
+    "benchmarks/revision-50/q254.json": "113d7ac1fd3d4ede0b4f76f32a28e36f133223d7dbddcb82f75e9e75235f7d22",
+    "benchmarks/revision-50/q254.md": "49f6f18e6aa7184a01508d2c92a59f383012a02555234c9dd7f9ea98b0ed913c",
+    "benchmarks/revision-50/q261.json": "5a12a7c406650c03926a4092fe36929fe4908e5e95476e49b48322f8b5dec7a1",
+    "benchmarks/revision-50/q261.md": "b12eb284be7188b37be352cc473db6814be2c755358d13b757709c2fb847ca34",
+    "benchmarks/revision-50/q262.json": "268f96de47ad6ee2ca84ddf51836c1529a31c4ea0a11138b2a817b696f74615e",
+    "benchmarks/revision-50/q262.md": "7226ea68faa32f6e7ec51c4e37b50ea9b5c56c1ba90ea8f1162dc3ddbe6b1fc1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "base": "output.json",
+  "feeds": {
+    "gdp": {
+      "provider": "bea",
+      "unit": "percent",
+      "table": "T10101",
+      "line": "1"
+    }
+  }
+}

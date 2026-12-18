@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "base": "oecd-base.json",
+  "feeds": {
+    "output_hour": {
+      "provider": "oecd",
+      "unit": "scalar",
+      "flow": "OECD.SDD.TPS,DSD_PDB@DF_PDB,",
+      "key": "COL.A.GDPHRS._T.XDC_H.V.N..",
+      "match": {
+        "REF_AREA": "COL",
+        "FREQ": "A",
+        "MEASURE": "GDPHRS",
+        "UNIT_MEASURE": "XDC_H",
+        "UNIT_MULT": "0",
+        "PRICE_BASE": "V",
+        "TRANSFORMATION": "N",
+        "ACTIVITY": "_T"
+      },
+      "places": 2
+    }
+  }
+}

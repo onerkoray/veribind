@@ -1,0 +1,220 @@
+#scanner {
+  overflow-wrap: anywhere;
+}
+.scanLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+#scanner .box {
+  padding: 21px;
+}
+#scanRegister,
+#scanWorkspace,
+#scanSetup {
+  margin-top: 16px;
+}
+#scanner p,
+#scanProgress {
+  color: var(--muted);
+  font-size: 13px;
+}
+#scanner label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  min-width: 0;
+  font-weight: 550;
+}
+#scanner select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+#draftText {
+  width: 100%;
+  display: block;
+  resize: vertical;
+  background: var(--kd-bg);
+  padding: 14px;
+  border-radius: 8px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+  line-height: 1.7;
+}
+#scanSetup p {
+  margin: 14px 0;
+}
+#markedText {
+  font-size: 18px;
+  line-height: 2;
+  padding: 16px 2px;
+  margin: 10px 0;
+  white-space: pre-wrap;
+  max-height: 350px;
+  overflow: auto;
+  border-block: 1px solid var(--border);
+}
+#markedText button {
+  display: inline;
+  padding: 1px 5px;
+  min-height: 0;
+  font: 600 0.96em/1.4 var(--kd-sans);
+  color: var(--kd-text);
+  border-color: transparent;
+  max-width: 100%;
+  white-space: pre-wrap;
+}
+#markedText button[aria-current='true'] {
+  color: var(--blue);
+  background: var(--kd-accent-bg);
+  border-color: currentColor;
+}
+#markedText button[data-action='skip'] {
+  text-decoration: line-through;
+}
+#markedText button[data-action='bound'] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#scanRows {
+  margin-top: 14px;
+  max-height: 328px;
+  overflow: auto;
+}
+#scanRows button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  text-align: left;
+  justify-items: start;
+  border: 1px solid transparent;
+  background: none;
+  padding: 12px;
+}
+#scanRows button:is([aria-current='true'], :hover) {
+  background: var(--kd-accent-bg);
+}
+#scanRows button[aria-current='true'] {
+  border-color: var(--blue);
+}
+#scanRows small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+#scanToken {
+  font-size: 28px;
+  letter-spacing: -0.035em;
+  margin-top: 8px;
+}
+.scanPanelInfo,
+#scanResult,
+#scanDismiss {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+}
+#selection label {
+  margin-top: 14px;
+}
+#selection p {
+  margin: 10px 0;
+}
+#scanDates {
+  max-height: 226px;
+  overflow: auto;
+  margin: 10px 0;
+}
+#scanDates > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-block: 7px;
+  font-size: 13px;
+}
+#scanInspector button:not(.quiet) {
+  min-height: 34px;
+}
+#scanInspector h3 {
+  font-size: 16px;
+}
+@media (max-width: 860px) {
+  .scanLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #scanRows {
+    max-height: 164px;
+  }
+}
+@media (max-width: 520px) {
+  #scanner .box {
+    padding: 14px;
+  }
+  #markedText {
+    font-size: 16px;
+  }
+  #scanner select {
+    padding-inline: 7px;
+  }
+  #scanTitle {
+    font-size: 24px;
+  }
+}
+#scanCaution,
+#suggestBox {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--kd-raise);
+  margin-top: 12px;
+}
+#scanCaution {
+  border-inline-start: 3px solid var(--kd-amber);
+}
+#scanCaution label {
+  margin-top: 10px;
+}
+#scanSummary {
+  margin-top: 14px;
+  color: var(--muted);
+}
+#markedText button[data-caution='true']:not([aria-current='true']) {
+  text-decoration: underline dotted var(--kd-amber) 2px;
+  text-underline-offset: 4px;
+}
+#suggestFormula {
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+#proseLab {
+  margin-top: 16px;
+}
+#proseLab summary {
+  font-weight: 600;
+}
+#proseLab p {
+  margin: 10px 0;
+}
+#labStats {
+  overflow-x: auto;
+}
+#labStats table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#labStats th,
+#labStats td {
+  padding: 7px 5px;
+  border-bottom: 1px solid var(--border);
+}
+#labStats th:first-child {
+  text-align: left;
+}

@@ -1,0 +1,149 @@
+{
+  "version": 2,
+  "context": "European economies · 2026-Q1",
+  "period": "2026-Q1",
+  "published": "2026-04-30",
+  "as_of": "2026-06-05",
+  "sources": [
+    {
+      "id": "estat",
+      "label": "Eurostat",
+      "releases": [
+        {
+          "date": "2026-04-30",
+          "label": "Preliminary flash",
+          "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-30042026-bp",
+          "observations": [
+            {
+              "id": "ie",
+              "value": "-2"
+            },
+            {
+              "id": "fr",
+              "value": "0"
+            },
+            {
+              "id": "it",
+              "value": "0.2"
+            },
+            {
+              "id": "de",
+              "value": "0.3"
+            }
+          ]
+        },
+        {
+          "date": "2026-06-05",
+          "label": "GDP and employment",
+          "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-05062026-ap",
+          "observations": [
+            {
+              "id": "ie",
+              "value": "-12.1"
+            },
+            {
+              "id": "fr",
+              "value": "-0.1"
+            },
+            {
+              "id": "it",
+              "value": "0.3"
+            },
+            {
+              "id": "de",
+              "value": "0.3"
+            },
+            {
+              "id": "dk",
+              "value": "1.9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "ie",
+      "label": "Ireland GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "fr",
+      "label": "France GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "it",
+      "label": "Italy GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "de",
+      "label": "Germany GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    },
+    {
+      "id": "dk",
+      "label": "Denmark GDP growth",
+      "source": "estat",
+      "unit": "percent"
+    }
+  ],
+  "claims": [
+    {
+      "id": "level",
+      "document": "q261.md",
+      "line": 5,
+      "subject": "Ireland GDP growth",
+      "formula": "ie",
+      "op": "le",
+      "threshold": "-2",
+      "unit": "percent"
+    },
+    {
+      "id": "boundary",
+      "document": "q261.md",
+      "line": 6,
+      "subject": "France GDP growth",
+      "formula": "fr",
+      "op": "ge",
+      "threshold": "0",
+      "unit": "percent"
+    },
+    {
+      "id": "pair",
+      "document": "q261.md",
+      "line": 7,
+      "subject": "Italy GDP growth minus Germany GDP growth",
+      "formula": "it - de",
+      "op": "eq",
+      "threshold": "0",
+      "unit": "pp"
+    },
+    {
+      "id": "control",
+      "document": "q261.md",
+      "line": 8,
+      "subject": "Simple mean for France and Italy in GDP growth",
+      "formula": "mean(fr, it)",
+      "op": "ge",
+      "threshold": "0.1",
+      "unit": "percent"
+    },
+    {
+      "id": "late",
+      "document": "q261.md",
+      "line": 9,
+      "subject": "Denmark GDP growth minus Germany GDP growth",
+      "formula": "dk - de",
+      "op": "ge",
+      "threshold": "1.5",
+      "unit": "pp"
+    }
+  ]
+}

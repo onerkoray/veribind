@@ -1,0 +1,33 @@
+<section id="bulletin" hidden aria-labelledby="reviewTitle">
+<div class="row between trail"><button class="quiet" id="reviewBack">← Dashboard</button><span id="reviewState" role="status" aria-live="polite"></span></div>
+<div class="hero row between"><div><h1 id="reviewTitle" tabindex="-1">Bulletin review</h1><p id="reviewSub"></p></div>
+<div class="row"><button id="trExample" lang="tr">Türkçe örnek</button><button id="newReview">Open files</button><button id="resume" disabled>Restore</button><input id="checkFile" type="file" accept=".json" hidden><button class="primary" id="saveCheck" disabled>Export checklist</button></div></div>
+<p id="reviewError" role="alert" hidden></p>
+<section class="box" id="importBox" hidden>
+<div class="row between"><h2>Check a publication</h2><button class="quiet" id="cancelImport">Cancel</button></div>
+<p>Choose one v2 JSON panel and all its Markdown files together. Use plain filenames. Use one controlled English or Turkish sentence per bound line. Each file can be up to 1 MiB. Files stay in this tab.</p>
+<div class="row"><input type="file" id="batch" accept=".json,.md" multiple hidden><button id="chooseBatch" class="primary">Choose files</button><button id="useSample">Load US example</button></div>
+</section>
+<div id="reviewBody" hidden>
+<aside class="box tr-source" id="trSource" hidden lang="tr"><b>Mayıs 2025 · ABD istihdamı</b><p>9 Haziran tarihli yayında beklenti 130.000, ilk tahmin 139.000 idi. Temmuzda sayı değişti. Ağustosta beklentinin aşıldığı sonucu da değişti. Bu, sonradan yapılan bir veri revizyonu.</p><div class="row"><a target="_blank" rel="noopener noreferrer" href="https://www.fxstreet.com.tr/analysis/eur-usd-fiyat-analizi-alicilar-ticaret-gorusmeleri-yeniden-baslarken-kenara-cekildi-202506091247">FXStreet · 9 Haziran</a><a target="_blank" rel="noopener noreferrer" href="https://www.bls.gov/news.release/archives/empsit_06062025.htm">BLS · 6 Haziran</a><a target="_blank" rel="noopener noreferrer" href="https://www.bls.gov/news.release/archives/empsit_07032025.htm">BLS · 3 Temmuz</a><a target="_blank" rel="noopener noreferrer" href="https://www.bls.gov/news.release/archives/empsit_08012025.htm">BLS · 1 Ağustos</a></div></aside>
+<div class="box meter"><div><strong id="progressLabel"></strong><progress id="progressBar" aria-labelledby="progressLabel"></progress></div><div id="documentList"></div><span id="panelKey" class="mono"></span></div>
+<div class="reviewGrid">
+<section class="box" id="reviewQueue">
+<div class="row between"><h2>Editorial queue</h2><select id="queueMode" aria-label="Filter editorial queue"><option value="flagged">Flagged</option><option value="pending">Unresolved</option><option value="escalated">Escalated</option><option value="reviewed">Reviewed</option><option value="all">All claims</option></select></div>
+<div id="reviewList" role="group" aria-label="Sentences"></div>
+</section>
+<article class="box" id="reviewDetail">
+<div class="row between"><span class="mono" id="anchor"></span><button id="inspectClaim" class="quiet">Inspect in Studio →</button></div>
+<h2 id="quote" aria-live="polite"></h2><p id="reviewFormula" class="mono"></p>
+<div id="history"></div>
+<form id="reviewForm">
+<div class="row between"><label for="editorNote">Editorial note</label><select id="disposition" aria-label="Decision"><option value="open">Open</option><option value="reviewed">Reviewed</option><option value="escalated">Escalated</option></select></div>
+<textarea id="editorNote" maxlength="600" rows="3" placeholder="Explain the decision or record the next check."></textarea>
+<div class="row between"><small>Reviewed and escalated claims need a note.</small><button id="record">Save &amp; next →</button></div>
+</form>
+<p id="stableNote" hidden>The verifier found no contradiction or missing evidence on this path.</p>
+</article>
+</div>
+<p class="note">Only bound Markdown lines are checked. Editorial decisions leave the evidence unchanged. Export to keep your notes before closing.</p>
+</div>
+</section>

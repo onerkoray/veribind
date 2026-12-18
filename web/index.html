@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; script-src 'sha256-@@HASH@@' 'wasm-unsafe-eval'; base-uri 'none'; form-action 'none'">
+<title>Veribind · Revision review</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="vb-bar studio-bar">
+<a class="kd-brand" id="brand" href="./">@@LOGO@@ Veribind <small>Studio</small></a>
+<nav aria-label="Workspace">
+<button data-tab="review" data-icon="grid">Review</button>
+<button data-tab="monitor" data-icon="bell">Alerts</button>
+<button data-tab="sources" data-icon="database">Sources</button>
+<button data-tab="lineage" data-icon="branch">Lineage</button>
+<button data-tab="lab" data-icon="flask">Formula lab</button>
+<button data-tab="bench" data-icon="path">Benchmark</button></nav>
+<div class="vb-tools">
+
+<button id="open" data-icon="folder" title="Open JSON, CSV, XLSX, SQLite or Parquet">Open</button><input type="file" id="file" accept=".json,.csv,.tsv,.xlsx,.sqlite,.sqlite3,.db,.parquet" multiple hidden>
+<button id="export" class="solid" data-icon="download">Export</button>@@TOOLS@@</div>
+</header>
+<main class="wrap" id="main">
+<div id="error" role="alert"></div>
+<noscript>Enable JavaScript and WebAssembly to replay your panel.</noscript>
+<div id="workspace" hidden>
+<div class="row heading">
+<div><h1 id="title">Publication review</h1><div class="row subhead"><span id="context"></span><span id="period"></span><span id="scenario"></span></div></div>
+<div class="row dates">
+<label>Published on<select id="published"></select></label><span class="arrow">→</span>
+<label>Compare through<select id="as_of"></select></label><button title="Reset to original panel" id="reset" data-icon="reset" aria-label="Reset panel"></button>
+</div>
+</div>
+<div class="notice" id="scanInfo" hidden></div><div id="review">
+<div id="summary"></div>
+<div class="layout">
+<div class="card queue">
+<div class="row between toolbar"><h2>Claim register <span id="total"></span></h2><div class="row">
+<input id="search" type="search" placeholder="Find a claim…" aria-label="Find a claim">
+<select id="filter" aria-label="Status"><option value="all">All statuses</option><option value="open">Needs review</option><option value="changed">Flipped</option><option value="gap">Evidence gap</option><option value="stable">Supported throughout</option><option value="done">Reviewed</option><option value="number">Value changed</option></select>
+</div></div>
+<div class="row filters">
+<select id="document" aria-label="Document"></select><select id="source" aria-label="Source"></select>
+<button id="clear" class="plain">Clear filters</button></div>
+<div class="regrow labels"><button data-sort="subject">Claim</button><button data-sort="before">Published</button><button data-sort="after">Revised</button><button data-sort="status">Outcome</button></div>
+<div id="list"></div>
+<div class="row between progress"><span id="progress"></span><div class="track"><div id="bar"></div></div><button id="next" class="plain">Next review →</button></div>
+</div>
+<aside class="card" id="detail" aria-label="Evidence inspector"></aside>
+</div></div>
+<div id="monitor" hidden></div><div id="lineage" hidden></div><div id="bench" hidden></div>
+<input type="file" id="appendFiles" accept=".csv,.tsv,.xlsx,.sqlite,.sqlite3,.db,.parquet" multiple hidden>
+<div id="sources" hidden></div>
+<div id="lab" class="layout" hidden></div>
+<div class="row between utility"><div class="row"><button id="demo">US brief</button><button id="legacy">BEA example</button></div><div class="row"><span id="fingerprint"></span><span id="version"></span></div></div>
+</div>
+</main>
+<dialog id="menu"><div class="row between"><h2>Export workspace</h2><button id="close" aria-label="Close">×</button></div>
+<p>Downloads stay on this device. Only the review session includes editorial notes.</p>
+<button id="session">Review session <small>JSON · reopen with Open</small></button>
+<button id="download">Verification report <small>JSON · all findings</small></button>
+<button id="csv">Filtered register <small>CSV · visible claims</small></button>
+<button id="auditFiles">Revision lineage <small>JSON · cells and dependencies</small></button>
+<button id="panel">Active panel <small>JSON · CLI input</small></button>
+</dialog>
+@@FOOT@@
+<script>@@SCRIPT@@</script>
+<!-- @@NOTICES@@ -->
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "veribind",
+  "title": "Veribind · Revision dashboard",
+  "description": "Replay published claims against dated releases and see whether their conclusions changed. Explore 50 examples, then check your own files in Studio.",
+  "tagline": "which claims changed after a data revision?",
+  "note": "The Rust checker runs locally in this tab.",
+  "repo": "onerkoray/veribind",
+  "licence": "Apache-2.0",
+  "logo": "../brand/logo.svg"
+}

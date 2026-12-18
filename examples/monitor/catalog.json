@@ -1,0 +1,77 @@
+{
+  "eurostat": [
+    "2025-Q1",
+    {
+      "provider": "eurostat",
+      "unit": "percent",
+      "dataset": "namq_10_gdp",
+      "filters": {
+        "geo": "DE",
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "na_item": "B1GQ"
+      }
+    }
+  ],
+  "bls": [
+    "2025-01",
+    {
+      "provider": "bls",
+      "unit": "index",
+      "code": "CUUR0000SA0"
+    }
+  ],
+  "oecd": [
+    "2023",
+    {
+      "provider": "oecd",
+      "unit": "scalar",
+      "flow": "OECD.SDD.TPS,DSD_PDB@DF_PDB,",
+      "key": "COL.A.GDPHRS._T.XDC_H.V.N..",
+      "match": {
+        "REF_AREA": "COL",
+        "FREQ": "A",
+        "MEASURE": "GDPHRS",
+        "UNIT_MEASURE": "XDC_H",
+        "UNIT_MULT": "0",
+        "PRICE_BASE": "V",
+        "TRANSFORMATION": "N",
+        "ACTIVITY": "_T"
+      },
+      "places": 2
+    }
+  ],
+  "bea": [
+    "2025-Q1",
+    {
+      "provider": "bea",
+      "unit": "percent",
+      "table": "T10101",
+      "line": "1"
+    }
+  ],
+  "evds": [
+    "2025-01-02",
+    {
+      "provider": "evds",
+      "unit": "scalar",
+      "code": "TP.DK.USD.A.YTL"
+    }
+  ],
+  "alfred": [
+    "2025-Q1",
+    {
+      "provider": "alfred",
+      "unit": "percent",
+      "code": "A191RL1Q225SBEA"
+    }
+  ],
+  "fred": [
+    "2025-Q1",
+    {
+      "provider": "fred",
+      "unit": "percent",
+      "code": "A191RL1Q225SBEA"
+    }
+  ]
+}

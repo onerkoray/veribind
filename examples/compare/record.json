@@ -1,0 +1,109 @@
+{
+  "veribind_scan": 2,
+  "engine": "1.0.0-rc.1",
+  "locale": "en",
+  "text_sha256": "261da7e88e63e9bbfb9177abdb3074d9548ffd5bdb150a8afacf78bea02ce0d9",
+  "panel_sha256": "00d20696a903bd24fb83b905211683f371dc2d00e50fd7285d3e289a67fb2d90",
+  "entries": [
+    {
+      "line": 1,
+      "start": 59,
+      "end": 80,
+      "decision": {
+        "claim": "sales_gap",
+        "op": "ge"
+      },
+      "result": {
+        "threshold": "2.5",
+        "unit": "pp",
+        "formula": "sales - gdp",
+        "impact": "unchanged",
+        "flips": 0,
+        "review": false,
+        "timeline": [
+          {
+            "date": "2025-05-29",
+            "value": "2.7",
+            "status": "supported",
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "line": 2,
+      "start": 26,
+      "end": 28,
+      "decision": {
+        "claim": "output",
+        "op": "lt"
+      },
+      "result": {
+        "threshold": "0",
+        "unit": "percent",
+        "formula": "gdp",
+        "impact": "unchanged",
+        "flips": 0,
+        "review": false,
+        "timeline": [
+          {
+            "date": "2025-05-29",
+            "value": "-0.2",
+            "status": "supported",
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "line": 3,
+      "start": 27,
+      "end": 31,
+      "decision": {
+        "claim": "prices",
+        "op": "ge"
+      },
+      "result": {
+        "threshold": "3.5",
+        "unit": "percent",
+        "formula": "pce",
+        "impact": "unchanged",
+        "flips": 0,
+        "review": false,
+        "timeline": [
+          {
+            "date": "2025-05-29",
+            "value": "3.6",
+            "status": "supported",
+            "reason": null
+          }
+        ]
+      }
+    },
+    {
+      "line": 4,
+      "start": 53,
+      "end": 57,
+      "decision": {
+        "claim": "cost_gap",
+        "op": "lt"
+      },
+      "result": {
+        "threshold": "3",
+        "unit": "pp",
+        "formula": "ulc - pce",
+        "impact": "unchanged",
+        "flips": 0,
+        "review": false,
+        "timeline": [
+          {
+            "date": "2025-05-29",
+            "value": "2.1",
+            "status": "supported",
+            "reason": null
+          }
+        ]
+      }
+    }
+  ]
+}

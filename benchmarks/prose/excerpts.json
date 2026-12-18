@@ -1,0 +1,126 @@
+[
+  {
+    "lang": "tr",
+    "source": "TÜİK · Nisan 2026",
+    "url": "https://veriportali.tuik.gov.tr/tr/press/58288/metadata",
+    "text": "Tüketici fiyat endeksi (TÜFE) yıllık %32,37 arttı, aylık %4,18 arttı",
+    "expressions": [
+      [
+        "%32,37",
+        "32.37",
+        "percent"
+      ],
+      [
+        "%4,18",
+        "4.18",
+        "percent"
+      ]
+    ]
+  },
+  {
+    "lang": "tr",
+    "source": "TÜİK · Haziran 2026",
+    "url": "https://veriportali.tuik.gov.tr/tr/press/58289/metadata",
+    "text": "Tüketici fiyat endeksi (TÜFE) yıllık %32,11 arttı, aylık %0,99 arttı",
+    "expressions": [
+      [
+        "%32,11",
+        "32.11",
+        "percent"
+      ],
+      [
+        "%0,99",
+        "0.99",
+        "percent"
+      ]
+    ]
+  },
+  {
+    "lang": "tr",
+    "source": "TCMB · 7 Şubat 2025",
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb%2Btr/main%2Bmenu/duyurular/baskanin%2Bkonusmalari/2025/konusmab07_02_2025",
+    "text": "Bildiğiniz gibi politika faizini nisan-kasım döneminde yüzde 50 düzeyinde sabit tuttuk.",
+    "expressions": [
+      [
+        "yüzde 50",
+        "50",
+        "percent"
+      ]
+    ]
+  },
+  {
+    "lang": "tr",
+    "source": "TCMB · 26 Mart 2025",
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Duyurular/Baskanin%2BKonusmalari/2025/KonusmaB26_03_2025",
+    "text": "Politika faizini yüzde 42,5’te, Merkez Bankası gecelik borçlanma faizini ise yüzde 41’de sabit tuttuk.",
+    "expressions": [
+      [
+        "yüzde 42,5",
+        "42.5",
+        "percent"
+      ],
+      [
+        "yüzde 41",
+        "41",
+        "percent"
+      ]
+    ]
+  },
+  {
+    "lang": "en",
+    "source": "BLS · 6 June 2025",
+    "url": "https://www.bls.gov/news.release/archives/empsit_06062025.htm",
+    "text": "Total nonfarm payroll employment increased by 139,000 in May, and the unemployment rate was unchanged at 4.2 percent",
+    "expressions": [
+      [
+        "139,000",
+        "139000",
+        null
+      ],
+      [
+        "4.2 percent",
+        "4.2",
+        "percent"
+      ]
+    ]
+  },
+  {
+    "lang": "en",
+    "source": "BLS · 3 July 2025",
+    "url": "https://www.bls.gov/news.release/archives/empsit_07032025.htm",
+    "text": "Government employment rose by 73,000 in June.",
+    "expressions": [
+      [
+        "73,000",
+        "73000",
+        null
+      ]
+    ]
+  },
+  {
+    "lang": "en",
+    "source": "BLS · 1 August 2025",
+    "url": "https://www.bls.gov/news.release/archives/empsit_08012025.htm",
+    "text": "Total nonfarm payroll employment changed little in July (+73,000)",
+    "expressions": [
+      [
+        "+73,000",
+        "73000",
+        null
+      ]
+    ]
+  },
+  {
+    "lang": "en",
+    "source": "BEA · Q1 2025 third estimate",
+    "url": "https://www.bea.gov/news/2025/gross-domestic-product-1st-quarter-2025-third-estimate-gdp-industry-and-corporate-profits",
+    "text": "Real gross domestic product (GDP) decreased at an annual rate of 0.5 percent in the first quarter of 2025",
+    "expressions": [
+      [
+        "0.5 percent",
+        "0.5",
+        "percent"
+      ]
+    ]
+  }
+]

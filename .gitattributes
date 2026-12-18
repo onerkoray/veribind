@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.woff2 binary
+*.wasm binary
+
+*.xlsx binary
+*.sqlite binary
+*.parquet binary

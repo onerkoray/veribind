@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "base": "baseline.json",
+  "feeds": {
+    "ea": {
+      "provider": "eurostat",
+      "unit": "percent",
+      "dataset": "namq_10_gdp",
+      "filters": {
+        "geo": "EA20",
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "na_item": "B1GQ"
+      }
+    },
+    "eu": {
+      "provider": "eurostat",
+      "unit": "percent",
+      "dataset": "namq_10_gdp",
+      "filters": {
+        "geo": "EU27_2020",
+        "unit": "CLV_PCH_PRE",
+        "s_adj": "SCA",
+        "na_item": "B1GQ"
+      }
+    }
+  }
+}

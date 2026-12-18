@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veribind-sdk"
+version = "1.0.0rc1"
+requires-python = ">=3.10"
+description = "Local replay and Veribind Team client (1.0 RC 1)"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[tool.setuptools]
+py-modules = ["veribind_sdk"]

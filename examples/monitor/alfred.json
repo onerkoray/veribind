@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "base": "output.json",
+  "feeds": {
+    "gdp": {
+      "provider": "alfred",
+      "unit": "percent",
+      "code": "A191RL1Q225SBEA"
+    }
+  }
+}

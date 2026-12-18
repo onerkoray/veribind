@@ -1,0 +1,18 @@
+[package]
+name = "veribind-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json.workspace = true
+veribind-core.workspace = true
+
+[[bin]]
+name = "veribind"
+path = "src/main.rs"

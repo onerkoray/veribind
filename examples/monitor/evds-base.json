@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "period": "2025-01-02",
+  "context": "TCMB · daily FX bulletin",
+  "published": "2025-01-02",
+  "as_of": "2025-01-02",
+  "sources": [
+    {
+      "id": "evds",
+      "label": "EVDS",
+      "releases": [
+        {
+          "date": "2025-01-02",
+          "label": "Official bulletin",
+          "source": "https://www.tcmb.gov.tr/kurlar/202501/02012025.xml",
+          "observations": [
+            {
+              "id": "usd_try",
+              "value": "35.2525"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "usd_try",
+      "source": "evds",
+      "label": "USD buying rate in Turkish lira",
+      "unit": "scalar"
+    }
+  ],
+  "claims": [
+    {
+      "id": "usd_try",
+      "document": "evds.md",
+      "line": 3,
+      "subject": "USD buying rate in Turkish lira",
+      "formula": "usd_try",
+      "op": "eq",
+      "threshold": "35.2525",
+      "unit": "scalar"
+    }
+  ]
+}

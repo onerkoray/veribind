@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "title": "Revision-50.1: Quantitative claim replay across statistical releases",
+    "upload_type": "dataset",
+    "version": "revision-50.1",
+    "creators": [{"name": "Öner, Koray", "orcid": "0009-0005-8730-3577"}],
+    "description": "Nine panels containing 50 constructed English predicates linked to 25 selected statistical releases from BEA, BLS, Eurostat, ONS and Statistics Canada. Includes dated inputs, document bindings, provisional labels, provenance, a standard-library reference evaluator and an external scoring protocol. Human adjudication and a reuse review are pending.",
+    "keywords": ["data revisions", "statistical vintages", "reproducibility", "quantitative claims", "publication review"],
+    "language": "eng"
+  }
+}

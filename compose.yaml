@@ -1,0 +1,54 @@
+name: veribind
+x-team: &team
+  image: veribind-team:1.0.0-rc.1
+  build: .
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  depends_on:
+    db:
+      condition: service_healthy
+
+x-db-env: &db-env
+  VERIBIND_TOKEN_DAYS: ${VERIBIND_TOKEN_DAYS:-30}
+  VERIBIND_DB: postgresql://veribind:${POSTGRES_PASSWORD:?Set a URL-safe POSTGRES_PASSWORD in .env}@db:5432/veribind
+
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: veribind
+      POSTGRES_USER: veribind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veribind -d veribind"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    <<: *team
+    environment: *db-env
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  worker:
+    <<: *team
+    command: ["python","-m","team","worker"]
+    environment:
+      <<: *db-env
+      VERIBIND_ROUTES_FILE: /run/secrets/routes
+    secrets: [routes]
+volumes:
+  data:
+secrets:
+  routes:
+    file: ${VERIBIND_ROUTES_FILE:-./routes.empty.json}

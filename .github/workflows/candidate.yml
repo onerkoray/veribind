@@ -1,0 +1,93 @@
+name: Research and release candidate
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify example publication
+        uses: ./
+        id: replay
+        with:
+          panel: examples/us-brief/panel.json
+          fail-on: none
+      - name: Check expected review count
+        env:
+          COUNT: ${{ steps.replay.outputs.review-count }}
+        run: test "$COUNT" = 5
+      - name: Build engines and isolated tools
+        run: |
+          rustup target add --toolchain 1.88.0 wasm32-unknown-unknown
+          cargo +1.88.0 build --locked -p veribind-cli
+          cargo +1.88.0 build --locked --release -p veribind-cli
+          cargo +1.88.0 build --locked --release -p veribind-wasm --target wasm32-unknown-unknown
+          npm ci --prefix adapters --ignore-scripts
+          python3 -m venv .venv
+          .venv/bin/pip install -r team/requirements.lock setuptools wheel playwright
+          .venv/bin/playwright install --with-deps chromium
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Test built SDKs and static applications
+        run: |
+          node scripts/catalog.mjs
+          python scripts/build_studio.py
+          python scripts/build_site.py
+          bash scripts/build_sdk.sh
+          python -m scripts.sdk_smoke
+          python scripts/test_gate.py
+          python scripts/source_check.py
+          python scripts/test_fieldwork.py
+          python scripts/browser_smoke.py
+          python scripts/build_public.py
+          python scripts/dashboard_smoke.py
+          python scripts/review_smoke.py
+          python scripts/scan_smoke.py
+          python scripts/compare_smoke.py
+          VB_HOME=dist/public/index.html python scripts/review_smoke.py
+          VB_HOME=dist/public/index.html python scripts/scan_smoke.py
+          VB_HOME=dist/public/index.html python scripts/compare_smoke.py
+          node scripts/test_compare.cjs
+          node scripts/test_scan.cjs
+          node scripts/prose_bench.cjs --check
+          python scripts/test_matrix.py
+          node scripts/parity.mjs
+      - name: Reproduce both suites and time all panels
+        run: |
+          python scripts/benchmark.py --suite 25
+          python scripts/benchmark.py > dist/scores.json
+          python scripts/reference.py --compare target/release/veribind > dist/reference.csv
+          python scripts/benchmark.py --predictions dist/reference.csv > dist/reference-scores.json
+          python scripts/study.py --results dist/reference.csv > dist/study.json
+          node scripts/perf.mjs 50 > dist/performance.json
+          python scripts/paper.py
+      - name: Scan lockfiles and create private candidate assets
+        run: |
+          python scripts/inventory.py --scan
+          python scripts/release.py "$RUNNER_TEMP/candidate"
+          cd "$RUNNER_TEMP/candidate"
+          sha256sum -c *-SHA256SUMS.txt
+          unzip -q Veribind-[0-9]*.zip -d "$RUNNER_TEMP/unpacked"
+          cd "$RUNNER_TEMP"/unpacked/Veribind-*
+          python scripts/verify_bundle.py
+          python scripts/review_smoke.py
+          python scripts/scan_smoke.py
+          python scripts/compare_smoke.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: github.event_name != 'pull_request'
+        with:
+          name: veribind-release-candidate
+          path: ${{ runner.temp }}/candidate/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,13 @@
+published,as_of,id,before,after,initial,final,impact,flips
+2025-04-30,2025-05-29,gap,3.3,2.7,supported,supported,value_changed,0
+2025-04-30,2025-05-29,prices,3.6,3.6,supported,supported,unchanged,0
+2025-04-30,2025-05-29,income,NA,-0.2,insufficient_evidence,supported,indeterminate,0
+2025-05-29,2025-06-26,gap,2.7,2.4,supported,contradicted,conclusion_changed,1
+2025-05-29,2025-06-26,output,-0.2,-0.5,supported,supported,value_changed,0
+2025-05-29,2025-06-26,income,-0.2,0.2,supported,contradicted,conclusion_changed,1
+2025-05-29,2025-06-26,prices,3.6,3.7,supported,supported,value_changed,0
+2025-06-26,2025-09-25,gap,2.4,2.5,contradicted,supported,conclusion_changed,1
+2025-06-26,2025-09-25,prices,3.7,3.4,supported,contradicted,conclusion_changed,1
+2025-06-26,2025-09-25,income,0.2,1,contradicted,contradicted,value_changed,0
+2025-05-29,2025-09-25,gap,2.7,2.5,supported,supported,value_changed,2
+2025-05-29,2025-06-25,gap,2.7,2.7,supported,supported,unchanged,0

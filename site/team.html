@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src data:; script-src 'sha256-@@HASH@@'; base-uri 'none'; form-action 'none'">
+<title>Veribind · Team workspace</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="vb-bar">
+<a href="/" class="kd-brand">@@LOGO@@ Veribind <small>Team workspace</small></a>
+<nav aria-label="Main"><a href="/">Dashboard</a><a href="/studio" target="_blank" rel="noopener">Studio</a><a href="/studio#tab=bench" target="_blank" rel="noopener">Benchmark</a><a href="/team" aria-current="page">Team</a><a href="/openapi.json" target="_blank" rel="noopener">API</a></nav>
+<div class="vb-tools"><button class="secondary" id="exit" hidden>Sign out</button>@@TOOLS@@</div></header>
+<main class="wrap" id="main">
+<p id="error" role="alert" hidden></p>
+<form id="login" class="box">
+<div class="eyebrow"><i></i> EDITORIAL DESK</div>
+<h1>Team workspace</h1><p>Use your personal access token. It stays in this tab until you sign out or reload.</p>
+<label>Access token<input id="token" type="password" required autocomplete="off" placeholder="vb_…" spellcheck="false"></label>
+<button>Sign in →</button>
+<details><summary>Setting up your first workspace?</summary>
+<code>python -m team init --workspace Research --owner Editor</code>
+<p>Run in the same environment as your API. For Compose, prefix the command with <code>docker compose exec api</code>.</p></details>
+</form>
+<div id="desk" hidden>
+<div class="row between context"><div><p class="eyebrow" id="identity"></p><h1>Publication review</h1></div><select id="scope" aria-label="Workspace"></select></div>
+<div class="row tabs"><button data-tab="queue">Reports</button><button data-tab="people">Members</button><button data-tab="audit" class="admin">Audit trail</button><button class="admin" data-tab="routes">Deliveries</button><button id="refresh" class="secondary">Refresh</button></div>
+<section id="content"></section>
+</div>
+</main>
+@@FOOT@@
+<script>@@SCRIPT@@</script>
+<!-- @@NOTICES@@ -->
+</body></html>

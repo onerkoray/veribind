@@ -1,0 +1,190 @@
+/* korayoner.dev site kit: the parts every project page shares.
+   Source: https://github.com/onerkoray/onerkoray/tree/main/site-kit
+   Do not edit a vendored copy; change the kit and run `node kit.mjs stamp`.
+   Load before the page's own stylesheet; the page may override, not redefine. */
+
+/* Inter for the interface, JetBrains Mono for identifiers, codes and counts.
+   Both OFL, served from the page's own fonts/ folder. */
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+/* Palette. Neutral surfaces; indigo for the primary series and links,
+   amber for the second series and warnings, green and red only for state. */
+:root, :root[data-theme="dark"] {
+  --kd-bg: #0b0d10; --kd-panel: #14171d; --kd-raise: #1b1f27;
+  --kd-hover: rgba(255,255,255,.04); --kd-sel: rgba(125,147,240,.14);
+  --kd-line: rgba(255,255,255,.08); --kd-line2: rgba(255,255,255,.14);
+  --kd-text: #e6e8eb; --kd-muted: #8b919a; --kd-faint: #5d636c;
+  --kd-accent: #7d93f0; --kd-accent-bg: rgba(125,147,240,.14);
+  --kd-amber: #c88626; --kd-amber-bg: rgba(200,134,38,.16);
+  --kd-ok: #3fa27a; --kd-ok-bg: rgba(63,162,122,.14);
+  --kd-bad: #d9534f; --kd-bad-bg: rgba(217,83,79,.14);
+  --kd-shadow: 0 12px 32px rgba(0,0,0,.45);
+}
+:root[data-theme="light"] {
+  --kd-bg: #ffffff; --kd-panel: #f7f8fa; --kd-raise: #ffffff;
+  --kd-hover: rgba(0,0,0,.035); --kd-sel: rgba(43,71,181,.09);
+  --kd-line: rgba(0,0,0,.08); --kd-line2: rgba(0,0,0,.14);
+  --kd-text: #111318; --kd-muted: #5e6470; --kd-faint: #959aa3;
+  --kd-accent: #2b47b5; --kd-accent-bg: rgba(43,71,181,.09);
+  --kd-amber: #b26a00; --kd-amber-bg: rgba(178,106,0,.11);
+  --kd-ok: #1f8a5c; --kd-ok-bg: rgba(31,138,92,.1);
+  --kd-bad: #c4352c; --kd-bad-bg: rgba(196,53,44,.09);
+  --kd-shadow: 0 12px 32px rgba(17,19,24,.14);
+}
+:root {
+  --kd-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kd-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --kd-radius: 8px; --kd-radius-box: 10px; --kd-bar: 56px;
+}
+
+/* Brand: the project's mark (a 32-unit tile, same on both themes), its name,
+   and one line saying what it does. */
+.kd-brand { display: flex; align-items: center; gap: 9px; min-width: 0; color: var(--kd-text); text-decoration: none;
+  font: 650 15px/1.2 var(--kd-sans); letter-spacing: -.01em; white-space: nowrap; }
+.kd-brand svg { width: 24px; height: 24px; flex: none; border-radius: 6px; }
+.kd-brand small { font-weight: 400; font-size: 12.5px; color: var(--kd-muted); overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
+@media (max-width: 720px) { .kd-brand small { display: none; } }
+
+/* Footer: who built it, what the page is, the licence, the source, and the
+   other projects. One line on a wide screen. */
+.kd-foot { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 7px 14px;
+  border-top: 1px solid var(--kd-line); font: 11.5px/1.45 var(--kd-sans); color: var(--kd-faint); }
+.kd-foot a { color: var(--kd-muted); text-decoration: none; }
+.kd-foot a:hover { color: var(--kd-text); text-decoration: underline; text-underline-offset: 2px; }
+.kd-foot .kd-by { color: var(--kd-muted); }
+.kd-foot .kd-grow { flex: 1 1 260px; min-width: 0; }
+.kd-family { margin-left: auto; }
+.kd-family > summary { list-style: none; cursor: pointer; color: var(--kd-muted); white-space: nowrap; }
+.kd-family > summary::-webkit-details-marker { display: none; }
+.kd-family > summary::after { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 2px 6px;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-135deg); }
+.kd-family[open] > summary::after { transform: rotate(45deg); margin-bottom: 4px; }
+.kd-family > summary:hover { color: var(--kd-text); }
+.kd-family nav { position: absolute; right: 10px; bottom: calc(100% + 6px); z-index: 50; width: min(640px, calc(100vw - 20px));
+  max-height: calc(100vh - 80px); overflow-y: auto; padding: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  border: 1px solid var(--kd-line2); border-radius: var(--kd-radius-box); background: var(--kd-raise); box-shadow: var(--kd-shadow); }
+.kd-family nav a { display: grid; grid-template-columns: 22px 1fr; gap: 1px 10px; align-items: center; align-content: center; padding: 7px 8px; border-radius: 7px; }
+.kd-family nav a:hover { background: var(--kd-hover); text-decoration: none; }
+.kd-family nav a[aria-current="page"] { background: var(--kd-sel); }
+.kd-family nav svg { grid-row: 1 / 3; width: 22px; height: 22px; border-radius: 5px; }
+.kd-family nav b { font-weight: 600; font-size: 12.5px; color: var(--kd-text); }
+.kd-family nav span { font-size: 11.5px; color: var(--kd-muted); }
+.kd-family nav .kd-home { grid-column: 1 / -1; grid-template-columns: 1fr; border-top: 1px solid var(--kd-line); margin-top: 4px; border-radius: 0 0 7px 7px; }
+/* On a phone the list opens in place, at the end of the page. */
+@media (max-width: 720px) {
+  .kd-family { margin-left: 0; flex-basis: 100%; }
+  .kd-family nav { position: static; width: auto; max-height: none; grid-template-columns: 1fr; margin-top: 8px; box-shadow: none; }
+}
+@media print { .kd-family { display: none; } }
+
+/* kd:type */
+@media screen {
+  :root {
+    --kd-title: 40px;
+    --kd-page: 32px;
+    --kd-section: 22px;
+    --kd-card: 16px;
+    --kd-lead: 16px;
+    --kd-body: 15px;
+    --kd-nav: 14px;
+    --kd-action: 14px;
+    --kd-data: 13px;
+    --kd-note: 12px;
+  }
+  @media (max-width: 720px) {
+    :root {
+      --kd-title: 28px;
+      --kd-page: 24px;
+      --kd-section: 19px;
+      --kd-lead: 15px;
+      --kd-nav: 13px;
+    }
+  }
+  :root body { font-family: Inter, system-ui, sans-serif; }
+  :root body h1 { font-size: var(--kd-page); font-weight: 650; line-height: 1.15; overflow-wrap: anywhere; }
+  :root body :is(.hero-copy, .question, .start, .copy, .dash-head, .intro) h1 {
+    font-size: var(--kd-title);
+  }
+  :root body :is(.site-nav > ul > li, .yan nav li, header nav, .nav) > a:not(.kd-brand),
+  :root body :is(.tabs, .seg) > button, :root body [role="tab"] {
+    font-size: var(--kd-nav); font-weight: 500;
+  }
+  :root body :is(.lead, .question, .start, .copy, .dash-head, .intro) > p:not(.eyebrow),
+  :root body h1 + p:not(.eyebrow), :root body p.lede {
+    font-size: var(--kd-lead); font-weight: 400; line-height: 1.5;
+  }
+  :root body :is(.btn, button.primary, .chips .chip) { font-size: var(--kd-action); font-weight: 500; }
+  :root body :is(article, .study, .lead, .section-head) h2 { font-size: var(--kd-section); font-weight: 600; }
+  :root body :is(.card, .box, .ih, .pane-head, .ph, .side) h2 { font-size: var(--kd-card); font-weight: 600; }
+  :root body table { font-size: var(--kd-data); font-variant-numeric: tabular-nums; }
+  :root body :is(.kd-foot, .kd-brand small, p.help, p.note) { font-size: var(--kd-note); }
+  :root body :is(.prose, .study, article) > p:not([class]) { font-size: var(--kd-body); }
+  /* Shared controls. Keep each application's palette and data encodings. */
+  :root {
+    --kd-control-radius: 8px;
+    --kd-control-accent: var(--kd-accent, var(--brand, var(--vurgu, currentColor)));
+    --kd-control-tint: color-mix(in srgb, var(--kd-control-accent) 9%, transparent);
+    --kd-rule: color-mix(in srgb, currentColor 16%, transparent);
+  }
+  :root body :is(.btn, button.primary, .controls button, .actions a, .chips .chip) {
+    border-radius: var(--kd-control-radius);
+    min-height: 32px;
+    font-size: var(--kd-action);
+    font-weight: 500;
+  }
+  :root body :is(.tabs, .seg, .controls, .switch) button,
+  :root body :is(header nav, .nav, .site-nav, .yan nav) a:not(.kd-brand) {
+    border-radius: calc(var(--kd-control-radius) - 2px);
+  }
+  :root body :is(.tabs, .seg, .controls, .switch) button:is([aria-selected="true"], [aria-pressed="true"]),
+  :root body :is(header nav, .nav, .site-nav, .yan nav) a[aria-current="page"]:not(.kd-brand) {
+    box-shadow: inset 0 -2px currentColor;
+    font-weight: 600;
+  }
+  :root body :is(a, button, summary, [role="tab"]):focus-visible {
+    outline: 2px solid var(--kd-control-accent);
+    outline-offset: 2px;
+  }
+  :root body :is(.tabs, .seg, .controls, .nav, .site-nav, .yan nav) :is(a, button):focus-visible {
+    outline-offset: -2px;
+  }
+  :root body button:disabled { cursor: not-allowed; }
+  :root body table thead th { font-weight: 600; border-bottom: 1px solid var(--kd-rule); }
+  :root body table tbody :is(th, td) { font-variant-numeric: tabular-nums; }
+  :root body table:not(.matrix) tbody tr:focus-within { outline: 2px solid var(--kd-control-accent); outline-offset: -2px; }
+  @media (hover: hover) {
+    :root body :is(header nav, .nav, .site-nav, .yan nav) a:not(.kd-brand, [aria-current]):hover,
+    :root body :is(.tabs, .seg, .controls, .switch) button:not(:disabled, [aria-selected="true"], [aria-pressed="true"]):hover {
+      background-color: var(--kd-control-tint);
+    }
+    :root body table:not(.matrix) tbody tr:not([aria-selected="true"]):hover {
+      background-color: var(--kd-control-tint);
+    }
+  }
+  @media (forced-colors: active) {
+    :root body :is(a[aria-current="page"], button[aria-selected="true"], button[aria-pressed="true"]) {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+/* /kd:type */
+@media screen {
+  :root body .directory .heading h1, :root body main > .heading h1,
+  :root body main > section:first-child > div > h1 { font-size: var(--kd-title); }
+  :root body .nav a { font-size: var(--kd-nav); font-weight: 500; }
+  :root body .tabs > button { line-height: 1.4; flex: none; }
+  :root body .ds-card, :root body p.sub, :root body .sec p.help { font-size: var(--kd-data); }
+  :root body .dash-head p.sub { font-size: var(--kd-lead); }
+  :root body main > section > div > h2, :root body .directory section > h2 { font-size: var(--kd-section); font-weight: 600; }
+  :root body .nav, :root body header nav { min-width: 0; }
+  :root body .side .nav a { min-width: 0; padding-inline: 3px; }
+
+}
