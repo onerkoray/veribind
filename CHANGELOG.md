@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a seeded mutation probe to the platform matrix. Malformed panels must exit cleanly and accepted panels must match across the CLI and WASM.
+- Prepared the repository for publication. Release manifests stay untracked and the gate test resolves the CLI path on Windows.
+
 ## 1.0.0-rc.1 · Unreleased
 
 - Added offline comparisons for editor-confirmed drafts, a filtered release timeline, two bilingual workflow examples and separate change and next-cycle exports.

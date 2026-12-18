@@ -83,6 +83,7 @@ def run():
         assert score["cases"] == 50 and score["exact_match"] == 1
     subprocess.run([sys.executable, "scripts/test_gate.py"], check=True)
     subprocess.run(["node", "scripts/parity.mjs"], check=True)
+    subprocess.run(["node", "scripts/mutation.mjs"], check=True)
     subprocess.run(["node", "scripts/test_scan.cjs"], check=True)
     subprocess.run(["node", "scripts/comparison_examples.cjs"], check=True)
     subprocess.run(["node", "scripts/test_compare.cjs"], check=True)
@@ -111,6 +112,7 @@ def run():
             "native",
             "wasm",
             "parity",
+            "mutation",
             "prose replay",
             "prose-72.1",
             "release comparison",

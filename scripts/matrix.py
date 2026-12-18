@@ -16,6 +16,7 @@ CHECKS = [
     "native",
     "wasm",
     "parity",
+    "mutation",
     "prose replay",
     "prose-72.1",
     "release comparison",

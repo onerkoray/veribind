@@ -11,7 +11,7 @@ python scripts/oracle.py
 python integrations/gird/test_export.py
 ~~~
 
-For Studio changes, follow the README build and run the parity check. Optional developer checks use Python 3.10+, jsonschema 4.x, Playwright and Chromium.
+For Studio changes, follow the README build and run the parity check. `node scripts/mutation.mjs [count] [seed]` replays seeded malformed and value-edited panels. Each must exit 0, 1 or 2 without a panic, and accepted reports must match WASM. Optional developer checks use Python 3.10+, jsonschema 4.x, Playwright and Chromium.
 
 ~~~sh
 python scripts/schemas.py

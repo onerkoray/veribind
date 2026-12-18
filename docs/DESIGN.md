@@ -43,7 +43,7 @@ The project makes no priority claim. ClaimTrace already traces marked numbers, a
 | 6 | Support scripts and exit policies | Implemented |
 | 7 | Replay traceable releases | Four BEA and four BLS vintages |
 | 8 | Freeze multi-agency independently annotated data | 50 provisional cases, human adjudication pending |
-| 9 | Test boundaries, properties and malformed data | Regression suite and independent oracle, fuzzing pending |
+| 9 | Test boundaries, properties and malformed data | Regression suite, independent oracle and a seeded mutation probe on three OSes. Coverage-guided fuzzing pending |
 | 10 | Compare a standalone WASM verifier with the CLI | Fixture parity |
 | 11 | Deliver a working offline Studio | Automated contrast checks on initial views, manual accessibility review pending |
 | 12 | Run hosted OS matrix and validate downstream use | Three OS jobs include native and WASM replay, hosted run pending |
