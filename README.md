@@ -12,6 +12,8 @@ Veribind replays an explicit quantitative claim against the evidence available o
 
 [Release and GitHub Actions](docs/RELEASE.md) · [Python SDK](sdk/python/README.md) · [TypeScript SDK](sdk/typescript/README.md) · [Dataset handoff](research/ARCHIVE.md)
 
+The repository tracks sources only. Paths under `dist/` come from the release ZIP or from [Build the single-file Studio](#build-the-single-file-studio).
+
 ## Compare releases · 1.0 release candidate
 
 Open **dist/home.html → Compare releases**. In the first reading, the gap moves from 2.7 to 2.4 to 2.5 percentage points. The sentence regains support exactly at the inclusive threshold. Choose **Türkçe örnek** for two different reversal dates in a single sentence.

@@ -1,5 +1,6 @@
 /target/
 /dist/
+/SHA256SUMS
 node_modules/
 __pycache__/
 *.pyc
@@ -14,7 +15,6 @@ __pycache__/
 /report.json
 /adapters/node_modules
 !examples/files/us.sqlite
-/target
 /routes.json
 /.venv/
 /sdk/python/build/

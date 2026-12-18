@@ -87,7 +87,7 @@ def visit(browser, root, owner):
         page.set_viewport_size({"width": width, "height": 920})
         assert page.evaluate("document.body.scrollWidth") <= width
         if os.getenv("VB_SHOTS"):
-            page.screenshot(path=f"/tmp/desk{width}.png")
+            page.screenshot(path=Path(tempfile.gettempdir(), f"desk{width}.png"))
     page.click("[data-tab=people]")
     page.click("#content summary")
     page.fill("#org", "Second desk")

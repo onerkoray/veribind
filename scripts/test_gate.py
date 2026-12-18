@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-BIN = "target/debug/veribind.exe" if os.name == "nt" else "target/debug/veribind"
+BIN = str(Path("target/debug/veribind" + (".exe" if os.name == "nt" else "")).resolve())
 
 with tempfile.TemporaryDirectory() as temp:
     base = Path(temp)
