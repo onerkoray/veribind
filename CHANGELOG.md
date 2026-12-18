@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Added a seeded mutation probe to the platform matrix. Malformed panels must exit cleanly and accepted panels must match across the CLI and WASM.
-- Prepared the repository for publication. Release manifests stay untracked and the gate test resolves the CLI path on Windows.
+- Prepared the repository for publication. Release manifests stay untracked. The gate test resolves the CLI path and monitor tests close their SQLite connections, so both pass on Windows.
 
 ## 1.0.0-rc.1 · Unreleased
 

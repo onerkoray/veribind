@@ -6,6 +6,7 @@ import os
 import tempfile
 import unittest
 import urllib.error
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -209,7 +210,7 @@ class ArchiveTests(unittest.TestCase):
         acknowledge(self.db, "1/output")
         with self.assertRaises(Problem):
             acknowledge(self.db, "1/not_a_claim")
-        with connect(self.path) as reopened:
+        with closing(connect(self.path)) as reopened:
             self.assertEqual(sum(not x["ack"] for x in inbox(reopened)), 1)
         with self.assertRaises(Problem):
             self.run_at("-0.5", "2025-05-30")
@@ -293,8 +294,9 @@ class ArchiveTests(unittest.TestCase):
         import sqlite3
 
         db = Path(self.tmp.name) / "other.sqlite"
-        with sqlite3.connect(db) as c:
+        with closing(sqlite3.connect(db)) as c:
             c.execute("create table keep(x)")
+            c.commit()
         with self.assertRaises(Problem):
             connect(db)
 
