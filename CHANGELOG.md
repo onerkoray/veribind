@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added a seeded mutation probe to the platform matrix. Malformed panels must exit cleanly and accepted panels must match across the CLI and WASM.
+- Published the source at github.com/onerkoray/veribind and added a Pages workflow for veribind.korayoner.dev. The footer now links to the repository.
 - Prepared the repository for publication. Release manifests stay untracked. The gate test resolves the CLI path and monitor tests close their SQLite connections, so both pass on Windows.
 
 ## 1.0.0-rc.1 · Unreleased

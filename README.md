@@ -67,7 +67,7 @@ The subset interpreter and scorer need only Python 3.10+. The software ZIP inclu
 
 Open `dist/home.html` from the ZIP. Filter 50 example claims by source, quarter or outcome. On the default **Release path**, select the May, June and September BEA estimates. Move the threshold to replay the claim with the Rust verifier. **Open in Studio** carries the selected claim and threshold into the embedded app. **Export CSV** keeps the original thresholds for reproducibility.
 
-The dashboard and standalone Studio (`dist/index.html`) work offline. See [portfolio design and static hosting](docs/PORTFOLIO.md) for the web bundle and proposed OSS catalogue entry.
+The dashboard and standalone Studio (`dist/index.html`) work offline. The dashboard is published at [veribind.korayoner.dev](https://veribind.korayoner.dev/). See [portfolio design and static hosting](docs/PORTFOLIO.md) for the web bundle and OSS catalogue entry.
 
 ## Run the team pilot
 

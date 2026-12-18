@@ -1,4 +1,4 @@
-"""Build a static site for the proposed OSS subdomain. No deployment."""
+"""Build the static site for veribind.korayoner.dev. The Pages workflow deploys it."""
 
 import base64
 import json

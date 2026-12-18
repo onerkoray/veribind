@@ -14,12 +14,8 @@ assert.equal(
   '7fca25e9f31fc9b73e9e09e6e725d7adfdedb3b98eedc9e1f0b11595a4563e9b',
 );
 const section = regions({ ...c, note: '@@NOTE@@' });
-// No public source repository or canonical project host is assumed for offline previews.
-const foot = section.foot
-  .split('\n')
-  .filter((line) => !line.includes('>Source</a>') && !line.includes('aria-current="page"'))
-  .join('\n')
-  .replaceAll('<a href=', '<a target="_blank" rel="noopener" href=');
+// Offline copies keep the page open, so footer links use a new tab.
+const foot = section.foot.replaceAll('<a href=', '<a target="_blank" rel="noopener" href=');
 const mode = process.argv[2];
 if (mode === 'icons') {
   const pngs = [16, 32, 48].map((size) => [size, readFileSync(`dist/ico-${size}.png`)]);
